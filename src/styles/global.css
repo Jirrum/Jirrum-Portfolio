@@ -1,0 +1,31 @@
+@import "tailwindcss";
+@plugin '@tailwindcss/typography';
+
+/* dark: now means "inside [data-theme=dark]", for the toggle at the dark-mode station */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme {
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg: oklch(100% 0 0);
+  --color-ink: oklch(21% 0.006 285.885);
+  --color-muted: oklch(51% 0.014 264);
+  --color-border: oklch(92% 0.006 264);
+  --color-surface: oklch(98% 0.002 264);
+  --color-accent: oklch(59.5% 0.196 254);
+  --color-accent-hover: oklch(52% 0.19 254);
+  --color-accent-soft: oklch(94% 0.03 254);
+}
+
+[data-theme=dark] {
+  --color-bg: oklch(16% 0.006 264);
+  --color-ink: oklch(96% 0.004 264);
+  --color-muted: oklch(70% 0.015 264);
+  --color-border: oklch(32% 0.01 264 / 50%);
+  --color-surface: oklch(20% 0.006 264);
+  --color-accent: oklch(66% 0.19 254);
+  --color-accent-hover: oklch(72% 0.18 254);
+  --color-accent-soft: oklch(28% 0.07 254);
+}
+
+[x-cloak] { display: none !important; }
