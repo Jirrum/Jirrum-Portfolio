@@ -1,30 +1,28 @@
 ---
 import '../styles/global.css';
-import Header from '../componets/Header.astro';
+import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
 interface Props {
-    title: string;
-    description?: string;
+  title: string;
+  description?: string;
 }
 
-const { title, description = 'Portfolio of Jirrum' } = astro.props;
+const { title, description = 'Portfolio of Jirrum' } = Astro.props;
 ---
-
-
 <!doctype html>
-<html lang="en">
-  <head> 
+<html lang="en" data-theme="dark">
+  <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} | Jirrum</title>
     <meta name="description" content={description} />
   </head>
-  <body class="bg-bg font-sans text-ink antialiased">
-  <Header />
-  <main class="mx-auto max-w-5xl px-4">
-    </slot>
-  </main>
-  <Footer />  
+  <body class="flex min-h-dvh flex-col bg-bg font-sans text-ink antialiased">
+    <Header />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
   </body>
-</html>      
+</html>

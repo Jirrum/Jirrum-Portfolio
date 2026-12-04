@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 @plugin '@tailwindcss/typography';
 
 /* dark: now means "inside [data-theme=dark]", for the toggle at the dark-mode station */
@@ -6,6 +6,7 @@
 
 @theme {
   --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-apple: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
 
   --color-bg: oklch(100% 0 0);
   --color-ink: oklch(21% 0.006 285.885);
@@ -18,11 +19,11 @@
 }
 
 [data-theme=dark] {
-  --color-bg: oklch(16% 0.006 264);
-  --color-ink: oklch(96% 0.004 264);
+  --color-bg: oklch(14.5% 0 0);            /* #0a0a0a, the original's dark page */
+  --color-ink: oklch(97% 0.002 286);        /* #f5f5f7 */
   --color-muted: oklch(70% 0.015 264);
   --color-border: oklch(32% 0.01 264 / 50%);
-  --color-surface: oklch(20% 0.006 264);
+  --color-surface: oklch(18% 0.006 264);
   --color-accent: oklch(66% 0.19 254);
   --color-accent-hover: oklch(72% 0.18 254);
   --color-accent-soft: oklch(28% 0.07 254);
