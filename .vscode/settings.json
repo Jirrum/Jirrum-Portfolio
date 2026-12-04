@@ -1,5 +1,9 @@
 {
   "files.associations": {
     "*.css": "tailwindcss"
-  }
+  },
+  "emmet.includeLanguages": {
+    "astro": "html"
+  },
+  "html.autoClosingTags": true
 }
