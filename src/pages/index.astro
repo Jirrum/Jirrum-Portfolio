@@ -1,7 +1,12 @@
 ---
+import '../styles/global.css';
+
+const name = 'Jirrum';
+
+const skills = ['Tailwind', 'Alpine', 'Livewire', 'Laravel'];
 ---
 
-<html lang="en">
+<html lang="en" data-theme="dark">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -10,7 +15,13 @@
 		<meta name="generator" content={Astro.generator} />
 		<title>Astro</title>
 	</head>
-	<body>
-		<h1>Astro</h1>
+	<body class="bg-bg text-ink">
+		<h1 class="text-red-500">My name is { name } and my skills are</h1>
+
+		<ul>
+		   {skills.map((skill) => (
+				<li class="bg-red-500 p-10 m-10">{skill}</li>
+		   ))}
+		</ul>
 	</body>
 </html>
