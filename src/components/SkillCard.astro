@@ -1,0 +1,17 @@
+---
+interface Props {
+    name: string;
+    level: string;
+    note: string;
+}
+
+const {name, level, note} = Astro.props
+---
+
+<article>
+    <h2 class="font-semibold">{name}</h2>
+    <p class="text-sm text-accent">{level}</p>
+    <p class="mt-2 text-sm text-muted">{note}</p>
+</article>
+
+
