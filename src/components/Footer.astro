@@ -18,9 +18,6 @@ const location = 'Manila, Philippines';
       <span class="mt-1 block">
         More ways to connect:
         <a href={`mailto:${email}`} class="text-accent underline underline-offset-2 hover:text-accent-hover">send an email</a>
-        <span x-data={`copyEmail('${email}')`}>
-          (<button type="button" x-on:click="copy()" x-text="copied ? 'copied' : 'copy it'" class="text-accent underline underline-offset-2 hover:text-accent-hover">copy it</button>)
-        </span>
         or
         <a href="/#projects" class="text-accent underline underline-offset-2 hover:text-accent-hover">see my work</a>.
       </span>
