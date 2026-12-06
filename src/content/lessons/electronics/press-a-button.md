@@ -1,6 +1,5 @@
 ---
 title: Press a button
-path: electronics
 order: 3
 summary: Add a push button to your circuit, so the Arduino can listen to you as well as talk. Then turn it into a light switch that remembers.
 serves: Anyone who finished the first electronics lesson

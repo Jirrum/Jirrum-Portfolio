@@ -1,6 +1,5 @@
 ---
 title: Chat with Gemini
-path: chatbot
 order: 5
 summary: Turn AdoboBot into a real conversation that remembers what you said earlier, and greets each guest by name.
 serves: Anyone who finished the previous lesson

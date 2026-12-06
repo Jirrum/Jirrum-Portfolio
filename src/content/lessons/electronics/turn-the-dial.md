@@ -1,6 +1,5 @@
 ---
 title: Turn the dial
-path: electronics
 order: 5
 summary: Read a knob with a potentiometer, and use it to control how bright a light is.
 serves: Anyone who finished the previous lesson

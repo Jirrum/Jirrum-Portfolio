@@ -1,6 +1,5 @@
 ---
 title: Look things up
-path: data
 order: 5
 summary: Keep your prices in one place, and let orders find them with XLOOKUP. Change a price once, and everything updates.
 serves: Anyone who finished the previous lessons

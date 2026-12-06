@@ -1,6 +1,5 @@
 ---
 title: Hire a waiter
-path: laravel
 order: 3
 summary: Move the cooking out of your routes and into a controller. The route takes the order, and the waiter carries it to the kitchen.
 serves: Anyone who finished the previous lesson

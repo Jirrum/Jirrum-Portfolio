@@ -1,18 +1,20 @@
 ---
-// Shared by the courses home and every lesson: the lesson list on the left
-// (a dropdown on phones and tablets) and the page itself on the right.
+// Shared by a course's overview page and its lessons: that course's lesson list on
+// the left (a dropdown on phones and tablets) and the page itself on the right.
 import { Icon } from 'astro-icon/components';
 import Base from './Base.astro';
 import LessonNav from '../components/LessonNav.astro';
+import type { Course } from '../lib/lessons';
 
 interface Props {
   title: string;
   description?: string;
-  current: string; // 'home' or the open lesson's id, to highlight it in the list
-  currentLabel: string; // shown on the phone dropdown, e.g. "All courses" or the lesson title
+  course: Course;
+  current: string; // 'overview' or the open lesson's id, to highlight it in the list
+  currentLabel: string; // shown on the phone dropdown, e.g. "Overview" or the lesson title
 }
 
-const { title, description, current, currentLabel } = Astro.props;
+const { title, description, course, current, currentLabel } = Astro.props;
 ---
 <Base title={title} description={description}>
   <div x-data="{ navOpen: false }" class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -44,14 +46,14 @@ const { title, description, current, currentLabel } = Astro.props;
         x-transition:enter-end="translate-y-0 opacity-100"
         class="max-h-[60vh] space-y-5 overflow-y-auto pb-5"
       >
-        <LessonNav current={current} />
+        <LessonNav course={course} current={current} />
       </nav>
     </div>
 
     <div class="lg:grid lg:grid-cols-[13.5rem_minmax(0,1fr)] lg:gap-16">
       <aside class="hidden lg:block">
         <nav aria-label="Lessons" class="sticky top-18 max-h-[calc(100vh-6rem)] space-y-6 overflow-y-auto py-10 pr-2">
-          <LessonNav current={current} />
+          <LessonNav course={course} current={current} />
         </nav>
       </aside>
       <article class="min-w-0 pb-24">

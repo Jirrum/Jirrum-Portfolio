@@ -1,6 +1,5 @@
 ---
 title: Stock the pantry
-path: laravel
 order: 5
 summary: Move your dishes out of the code and into a real database, using a migration, a model and a seeder.
 serves: Anyone who finished the previous lesson

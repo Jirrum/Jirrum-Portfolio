@@ -1,6 +1,5 @@
 ---
 title: Give it a personality
-path: chatbot
 order: 4
 summary: Use a system instruction to turn Gemini into AdoboBot, with a voice, a style and clear limits.
 serves: Anyone who finished the previous lesson

@@ -1,6 +1,5 @@
 ---
 title: Blink a light
-path: electronics
 order: 1
 summary: Make a light blink with an Arduino. It’s the “hello world” of electronics, and you’ll be surprised how good it feels.
 serves: Anyone curious about electronics

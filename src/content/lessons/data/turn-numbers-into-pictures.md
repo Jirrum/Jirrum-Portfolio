@@ -1,6 +1,5 @@
 ---
 title: Turn numbers into pictures
-path: data
 order: 3
 summary: Make charts in Google Sheets, and learn which kind of chart answers which question.
 serves: Anyone who finished the previous lessons

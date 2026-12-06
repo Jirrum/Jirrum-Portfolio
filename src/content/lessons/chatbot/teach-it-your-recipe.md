@@ -1,6 +1,5 @@
 ---
 title: Teach it your recipe
-path: chatbot
 order: 6
 summary: Give AdoboBot your own recipe to answer from, and make it handle problems gracefully when the kitchen gets busy.
 serves: Anyone who finished the previous lesson

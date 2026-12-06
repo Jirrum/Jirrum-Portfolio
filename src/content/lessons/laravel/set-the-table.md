@@ -1,6 +1,5 @@
 ---
 title: Set the table
-path: laravel
 order: 4
 summary: Give every page the same look with a layout, and reuse small pieces with Blade components.
 serves: Anyone who finished the previous lesson

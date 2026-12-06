@@ -1,6 +1,5 @@
 ---
 title: Your first website
-path: web
 order: 1
 summary: Make a real web page from nothing. HTML is where every website starts, like laying out your ingredients before you cook.
 serves: Anyone

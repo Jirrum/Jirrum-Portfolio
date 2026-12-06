@@ -1,6 +1,5 @@
 ---
 title: Change the menu
-path: laravel
 order: 7
 summary: Finish your menu app. Edit a dish, remove one, and tidy the code so the add and edit forms share the same fields.
 serves: Anyone who finished the previous lesson

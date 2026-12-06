@@ -1,6 +1,5 @@
 ---
 title: Your first spreadsheet
-path: data
 order: 1
 summary: Turn a grocery list into a spreadsheet that does the counting for you, using Google Sheets.
 serves: Anyone

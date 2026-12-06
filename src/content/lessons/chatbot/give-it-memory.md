@@ -1,6 +1,5 @@
 ---
 title: Give it a memory
-path: chatbot
 order: 2
 summary: Teach your bot to remember your name, keep its answers in a tidy list, and save the conversation to a file.
 serves: Anyone who finished the previous lesson

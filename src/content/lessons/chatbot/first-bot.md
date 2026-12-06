@@ -1,6 +1,5 @@
 ---
 title: Your first chatbot
-path: chatbot
 order: 1
 summary: Write a small chatbot in Python that answers questions about adobo. No AI needed yet, only rules.
 serves: Anyone

@@ -1,6 +1,5 @@
 ---
 title: Take an order
-path: laravel
 order: 6
 summary: Let a visitor add a dish with a form. Check what they send, show friendly errors, and save it to the database.
 serves: Anyone who finished the previous lesson

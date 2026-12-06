@@ -1,6 +1,5 @@
 ---
 title: Clean up messy data
-path: data
 order: 6
 summary: Real data is messy. Fix spaces and capital letters, remove duplicates, and split one column into two.
 serves: Anyone who finished the previous lessons

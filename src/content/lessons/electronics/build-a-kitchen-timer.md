@@ -1,6 +1,5 @@
 ---
 title: Build a kitchen timer
-path: electronics
 order: 6
 summary: Put it all together. Turn a dial to set the minutes, press a button to start, and a light and buzzer tell you when your adobo is ready.
 serves: Anyone who finished the earlier electronics lessons

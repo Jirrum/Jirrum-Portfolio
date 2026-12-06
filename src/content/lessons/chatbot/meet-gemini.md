@@ -1,6 +1,5 @@
 ---
 title: Meet Gemini
-path: chatbot
 order: 3
 summary: Get a free Gemini API key, keep it safe, and ask Google’s AI your first question from Python.
 serves: Anyone who finished the previous lesson

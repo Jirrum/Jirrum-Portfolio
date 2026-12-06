@@ -1,6 +1,5 @@
 ---
 title: Sort, filter and summarise
-path: data
 order: 2
 summary: Find answers in a table of sales. Sort it, filter it, and build a summary in a few clicks.
 serves: Anyone who finished the previous lesson

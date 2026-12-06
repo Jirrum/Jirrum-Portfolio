@@ -1,6 +1,5 @@
 ---
 title: Dim the flame
-path: electronics
 order: 4
 summary: Go beyond on and off. Fade an LED smoothly, using a trick called PWM.
 serves: Anyone who finished the previous lesson

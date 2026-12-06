@@ -1,6 +1,5 @@
 ---
 title: Bring it to life
-path: web
 order: 3
 summary: Make your page react to clicks with Alpine.js. This is the heat that makes the pot start to simmer.
 serves: Anyone who finished lesson 2

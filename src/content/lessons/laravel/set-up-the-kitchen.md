@@ -1,6 +1,5 @@
 ---
 title: Set up the kitchen
-path: laravel
 order: 1
 summary: Set up Laravel with Herd and serve your first pages. This is the kitchen that cooks each order when it arrives.
 serves: Anyone who has seen a web page built in the first course

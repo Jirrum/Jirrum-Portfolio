@@ -1,6 +1,5 @@
 ---
 title: Let the sheet decide
-path: data
 order: 4
 summary: Use IF to make a sheet tell you what to do, and colour the cells that need attention.
 serves: Anyone who finished the previous lessons

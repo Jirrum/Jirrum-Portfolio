@@ -1,58 +1,53 @@
 ---
 import { render } from 'astro:content';
-import Docs from '../../layouts/Docs.astro';
-import { getPaths, lessonHref, type Lesson } from '../../lib/lessons';
+import Docs from '../../../layouts/Docs.astro';
+import { getPaths, courseHref, lessonHref, type Course, type Lesson } from '../../../lib/lessons';
 
-// One page per lesson: /courses/<file name>/
+// One page per lesson: /courses/<course>/<file name>/
 export async function getStaticPaths() {
-  const paths = await getPaths();
-  return paths.flatMap((path, p) =>
-    path.lessons.map((lesson, i) => ({
-      params: { slug: lesson.id },
-      props: { lesson, path, number: i + 1, total: path.lessons.length, previous: path.lessons[i - 1], next: path.lessons[i + 1], nextPath: paths[p + 1] },
+  const courses = await getPaths();
+  return courses.flatMap((course) =>
+    course.lessons.map((lesson, i) => ({
+      params: { course: course.id, lesson: lesson.id.split('/')[1] },
+      props: { lesson, course, number: i + 1, previous: course.lessons[i - 1], next: course.lessons[i + 1] },
     })),
   );
 }
 
-type PathWithLessons = Awaited<ReturnType<typeof getPaths>>[number];
 interface Props {
   lesson: Lesson;
-  path: PathWithLessons;
+  course: Course;
   number: number;
-  total: number;
   previous?: Lesson;
   next?: Lesson;
-  nextPath?: PathWithLessons;
 }
 
-const { lesson, path, number, total, previous, next, nextPath } = Astro.props;
+const { lesson, course, number, previous, next } = Astro.props;
 const { title, summary, serves, time, level, ingredients } = lesson.data;
 const { Content } = await render(lesson);
 
-// The previous and next cards. The first lesson of a course goes back to the courses home; the last one
-// goes on to the next course, and the very last lesson of all goes back to the courses home.
+// The previous and next cards stay inside the course: the first lesson goes back to
+// the course overview, and the last one finishes the course and goes back there too.
 const back = previous
   ? { href: lessonHref(previous.id), label: '← Previous lesson', title: previous.data.title }
-  : { href: '/courses/', label: '← All courses', title: 'Back to the course list' };
+  : { href: courseHref(course.id), label: '← Course overview', title: course.title };
 const forward = next
   ? { href: lessonHref(next.id), label: 'Next lesson →', title: next.data.title }
-  : nextPath
-    ? { href: lessonHref(nextPath.lessons[0].id), label: 'You finished this course. Next course →', title: `${nextPath.title}: ${nextPath.lessons[0].data.title}` }
-    : { href: '/courses/', label: 'You finished the last course →', title: 'Back to all courses' };
+  : { href: '/courses/', label: 'You finished this course →', title: 'Pick your next course' };
 
 const card = 'group block rounded-2xl bg-surface p-5 ring-1 ring-border transition duration-300 hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none';
 ---
-<Docs title={title} description={summary} current={lesson.id} currentLabel={title}>
+<Docs title={title} description={summary} course={course} current={lesson.id} currentLabel={title}>
   <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 pt-10 text-xs text-muted lg:pt-16">
     <a href="/courses/" class="transition-colors hover:text-ink">Courses</a>
     <span aria-hidden="true">›</span>
-    <span>{path.title}</span>
+    <a href={courseHref(course.id)} class="transition-colors hover:text-ink">{course.title}</a>
     <span aria-hidden="true">›</span>
     <span class="text-ink">Lesson {number}</span>
   </nav>
 
   <div class="mt-6">
-    <p class="text-xs font-semibold tracking-wider text-accent uppercase">{path.title} · Lesson {number} of {total}</p>
+    <p class="text-xs font-semibold tracking-wider text-accent uppercase">{course.title} · Lesson {number} of {course.lessons.length}</p>
     <h1 class="mt-3 text-4xl font-semibold tracking-tight text-balance text-ink sm:text-5xl">{title}</h1>
     <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{summary}</p>
   </div>

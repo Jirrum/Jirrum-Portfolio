@@ -1,6 +1,5 @@
 ---
 title: Serve a menu
-path: laravel
 order: 2
 summary: Send data to a page and show it with Blade. The kitchen fills in a menu board from a list of dishes.
 serves: Anyone who finished the previous lesson

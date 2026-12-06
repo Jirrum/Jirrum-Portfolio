@@ -1,6 +1,5 @@
 ---
 title: Measure with sound
-path: electronics
 order: 2
 summary: Use an ultrasonic sensor to measure distance. Your Arduino sends out a sound you can’t hear and listens for the echo.
 serves: Anyone who finished the previous lesson
