@@ -42,3 +42,20 @@
     }
   }
 }
+
+
+/*
+ * Fade-up for elements marked data-reveal as they scroll into view, and hide again when they
+ * scroll back below the screen. Only active once the script adds .js-reveal to <html>, so if the
+ * script never runs, nothing is ever hidden. Off for visitors who prefer reduced motion.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .js-reveal [data-reveal] {
+    transition: opacity 0.8s cubic-bezier(0.22, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.22, 0.7, 0.2, 1);
+  }
+
+  .js-reveal [data-reveal]:not(.is-visible) {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
