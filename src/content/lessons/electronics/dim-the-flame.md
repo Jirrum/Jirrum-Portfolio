@@ -3,8 +3,7 @@ title: Dim the flame
 order: 4
 summary: Go beyond on and off. Fade an LED smoothly, using a trick called PWM.
 serves: Anyone who finished the previous lesson
-time: 25 minutes
-level: Beginner
+minutes: 25
 ingredients:
   - Your Arduino Uno, USB cable and the Arduino IDE
   - 1 LED, 1 resistor of about 220 ohms, 2 jumper wires and a breadboard

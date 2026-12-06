@@ -3,8 +3,7 @@ title: Bring it to life
 order: 3
 summary: Make your page react to clicks with Alpine.js. This is the heat that makes the pot start to simmer.
 serves: Anyone who finished lesson 2
-time: 20 minutes
-level: Beginner
+minutes: 20
 ingredients:
   - Your my-adobo-site folder from lesson 2
   - An internet connection (Alpine loads from the web in this lesson)

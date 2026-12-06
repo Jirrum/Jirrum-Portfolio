@@ -3,8 +3,7 @@ title: Chat with Gemini
 order: 5
 summary: Turn AdoboBot into a real conversation that remembers what you said earlier, and greets each guest by name.
 serves: Anyone who finished the previous lesson
-time: 30 minutes
-level: Beginner
+minutes: 30
 ingredients:
   - Your adobo-bot folder, with `adobo_bot.py` working
   - Your `.env` file with the Gemini key

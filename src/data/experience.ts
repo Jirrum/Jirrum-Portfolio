@@ -158,7 +158,10 @@ export const experience: Entry[] = [
       { title: 'Messenger Platform Creator', detail: 'Created my own messaging app.' },
       { title: 'Science Tech Competitor', detail: 'Returned to National Science & Technology Fair.' },
       { title: 'AI Developer', detail: 'Improved AI chatbot for offline education.' },
-      { title: 'Hall of Fame Researcher', detail: 'Our research set a benchmark and was chosen as Research of the Year.' },
+      {
+        title: 'Hall of Fame Researcher',
+        detail: 'Our research set a benchmark and was chosen as Research of the Year.',
+      },
       { title: 'IoT Developer', detail: 'Developed smart systems.' },
       { title: 'Robotics Developer', detail: 'Built intelligent robots.' },
       { title: 'Research Platform Developer', detail: 'Built tools to help with research and collaboration.' },
@@ -177,7 +180,10 @@ export const experience: Entry[] = [
     edition: 'Senior High Edition',
     items: [
       { title: 'Graduated with High Honors under the STEM strand.' },
-      { title: 'Hall of Fame Researcher', detail: 'Our research set a benchmark and was chosen as Research of the Year' },
+      {
+        title: 'Hall of Fame Researcher',
+        detail: 'Our research set a benchmark and was chosen as Research of the Year',
+      },
     ],
     scores: [
       { subject: 'Work Immersion', percent: 99 },
@@ -248,13 +254,19 @@ export const experience: Entry[] = [
     part: 'Part III',
     items: [
       { title: 'Passed the Final Interview with the CEO and Vice President' },
-      { title: 'Joined the IT Department', detail: 'Contributed to system improvements and organizational efficiency.' },
+      {
+        title: 'Joined the IT Department',
+        detail: 'Contributed to system improvements and organizational efficiency.',
+      },
       {
         title: 'Lead System Engineer',
         detail:
           'Directed system development and successfully designed and implemented multiple full-stack corporate systems, built on PHP Laravel and MySQL as the core foundation.',
       },
-      { title: 'AI Specialist', detail: 'Contributed to the field of AI, enhancing productivity and workflow processes.' },
+      {
+        title: 'AI Specialist',
+        detail: 'Contributed to the field of AI, enhancing productivity and workflow processes.',
+      },
       { title: 'Chosen by the Vice President', detail: 'Presented the company profile to a Toyota guest manager.' },
       {
         title: 'Invited to an AI Event',

@@ -47,14 +47,25 @@ const tick = () => ({
   type: 'box',
   data: {
     hName: 'svg',
-    hProperties: { className: 'mt-1.5 h-3.5 w-3.5 shrink-0 text-accent', viewBox: '0 0 20 20', fill: 'none', 'aria-hidden': 'true' },
+    hProperties: {
+      className: 'mt-1.5 h-3.5 w-3.5 shrink-0 text-accent',
+      viewBox: '0 0 20 20',
+      fill: 'none',
+      'aria-hidden': 'true',
+    },
   },
   children: [
     {
       type: 'box',
       data: {
         hName: 'path',
-        hProperties: { d: 'M4 10l4 4 8-8', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' },
+        hProperties: {
+          d: 'M4 10l4 4 8-8',
+          stroke: 'currentColor',
+          'stroke-width': '1.8',
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round',
+        },
       },
       children: [],
     },
@@ -74,9 +85,11 @@ function lessonList(node) {
       'mt-6 space-y-3',
       node.children.map((item, i) =>
         el('li', 'flex items-start gap-3 text-[17px] leading-8 text-ink/80', [
-          el('span', 'mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-semibold text-white', [
-            text(String((node.start ?? 1) + i)),
-          ]),
+          el(
+            'span',
+            'mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-semibold text-white',
+            [text(String((node.start ?? 1) + i))],
+          ),
           el('span', '', itemContent(item)),
         ]),
       ),
@@ -86,7 +99,10 @@ function lessonList(node) {
     'ul',
     'mt-6 space-y-3 rounded-2xl bg-surface p-6 ring-1 ring-border',
     node.children.map((item) =>
-      el('li', 'flex items-start gap-3 text-[15px] leading-relaxed text-ink', [tick(), el('span', '', itemContent(item))]),
+      el('li', 'flex items-start gap-3 text-[15px] leading-relaxed text-ink', [
+        tick(),
+        el('span', '', itemContent(item)),
+      ]),
     ),
   );
 }
@@ -127,11 +143,13 @@ function map(node) {
 
   const rows = list.children.map((item) => {
     const cells = splitRow(item.children[0]?.children ?? []);
-    if (!cells) throw new Error(`Each :::map line needs a " | " between its two sides (under "${headings[0][0]?.value}")`);
-    return el('div', 'grid grid-cols-1 gap-1 border-t border-border px-5 py-3.5 text-[15px] leading-relaxed sm:grid-cols-2 sm:gap-6', [
-      el('span', 'font-medium text-ink', cells[0]),
-      el('span', 'text-muted', cells[1]),
-    ]);
+    if (!cells)
+      throw new Error(`Each :::map line needs a " | " between its two sides (under "${headings[0][0]?.value}")`);
+    return el(
+      'div',
+      'grid grid-cols-1 gap-1 border-t border-border px-5 py-3.5 text-[15px] leading-relaxed sm:grid-cols-2 sm:gap-6',
+      [el('span', 'font-medium text-ink', cells[0]), el('span', 'text-muted', cells[1])],
+    );
   });
 
   return el('div', 'mt-6 overflow-hidden rounded-2xl ring-1 ring-border', [
@@ -180,13 +198,23 @@ function codeBlock(node) {
         },
       },
       children: [
-        { type: 'box', data: { hName: 'span', hProperties: { 'x-text': "copied ? 'Copied!' : 'Copy'", 'aria-live': 'polite' } }, children: [text('Copy')] },
+        {
+          type: 'box',
+          data: { hName: 'span', hProperties: { 'x-text': "copied ? 'Copied!' : 'Copy'", 'aria-live': 'polite' } },
+          children: [text('Copy')],
+        },
       ],
     });
   }
   const wrapper = el('div', 'mt-5 overflow-hidden rounded-2xl bg-[#1d1d1f] ring-1 ring-black/10 dark:ring-white/10', [
-    el('div', 'flex items-center justify-between gap-3 border-b border-white/10 px-4 py-2 text-xs text-white/60', header),
-    el('pre', 'overflow-x-auto px-4 py-4 text-[13px] leading-relaxed text-white/90', [el('code', '', [text(node.value)])]),
+    el(
+      'div',
+      'flex items-center justify-between gap-3 border-b border-white/10 px-4 py-2 text-xs text-white/60',
+      header,
+    ),
+    el('pre', 'overflow-x-auto px-4 py-4 text-[13px] leading-relaxed text-white/90', [
+      el('code', '', [text(node.value)]),
+    ]),
   ]);
   if (copyable) wrapper.data.hProperties['x-data'] = 'copyCode';
   return wrapper;
@@ -206,7 +234,12 @@ export const lessonCode = defineMdastPlugin({
     ctx.replaceNode(node, codeBlock(node));
   },
   inlineCode(node, ctx) {
-    ctx.replaceNode(node, el('code', 'rounded-md bg-surface px-1.5 py-0.5 font-mono text-[0.9em] text-ink ring-1 ring-border', [text(node.value)]));
+    ctx.replaceNode(
+      node,
+      el('code', 'rounded-md bg-surface px-1.5 py-0.5 font-mono text-[0.9em] text-ink ring-1 ring-border', [
+        text(node.value),
+      ]),
+    );
   },
 });
 

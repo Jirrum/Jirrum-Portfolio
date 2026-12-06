@@ -3,8 +3,7 @@ title: Give it a personality
 order: 4
 summary: Use a system instruction to turn Gemini into AdoboBot, with a voice, a style and clear limits.
 serves: Anyone who finished the previous lesson
-time: 20 minutes
-level: Beginner
+minutes: 20
 ingredients:
   - Your adobo-bot folder, with `hello_gemini.py` working
   - Your `.env` file with the Gemini key

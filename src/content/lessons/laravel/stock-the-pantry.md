@@ -3,8 +3,7 @@ title: Stock the pantry
 order: 5
 summary: Move your dishes out of the code and into a real database, using a migration, a model and a seeder.
 serves: Anyone who finished the previous lesson
-time: 35 minutes
-level: Beginner
+minutes: 35
 ingredients:
   - Your adobo-app project from the previous lesson
   - Herd running, and a terminal open inside the adobo-app folder

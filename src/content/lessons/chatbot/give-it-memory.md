@@ -3,8 +3,7 @@ title: Give it a memory
 order: 2
 summary: Teach your bot to remember your name, keep its answers in a tidy list, and save the conversation to a file.
 serves: Anyone who finished the previous lesson
-time: 25 minutes
-level: Beginner
+minutes: 25
 ingredients:
   - Your adobo-bot folder from the previous lesson
   - Python 3, a text editor and a terminal

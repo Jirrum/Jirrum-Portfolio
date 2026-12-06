@@ -3,8 +3,7 @@ title: Build a kitchen timer
 order: 6
 summary: Put it all together. Turn a dial to set the minutes, press a button to start, and a light and buzzer tell you when your adobo is ready.
 serves: Anyone who finished the earlier electronics lessons
-time: 40 minutes
-level: Beginner
+minutes: 40
 ingredients:
   - Your Arduino Uno, USB cable and the Arduino IDE
   - The potentiometer (dial) and the push button from the earlier lessons

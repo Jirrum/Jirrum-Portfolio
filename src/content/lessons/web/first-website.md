@@ -3,8 +3,7 @@ title: Your first website
 order: 1
 summary: Make a real web page from nothing. HTML is where every website starts, like laying out your ingredients before you cook.
 serves: Anyone
-time: 15 minutes
-level: Beginner
+minutes: 15
 ingredients:
   - A computer (Windows, Mac or Linux)
   - A text editor. Notepad works, and VS Code is nicer (it’s free)

@@ -3,8 +3,7 @@ title: Turn numbers into pictures
 order: 3
 summary: Make charts in Google Sheets, and learn which kind of chart answers which question.
 serves: Anyone who finished the previous lessons
-time: 25 minutes
-level: Beginner
+minutes: 25
 ingredients:
   - A free Google account and a web browser
   - About 25 minutes

@@ -16,6 +16,7 @@ interface Props {
 
 const { title, description, course, current, currentLabel } = Astro.props;
 ---
+
 <Base title={title} description={description}>
   <div x-data="{ navOpen: false }" class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
     <!-- Lesson switcher (phones and tablets), sticks just under the header -->
@@ -28,7 +29,10 @@ const { title, description, course, current, currentLabel } = Astro.props;
         x-bind:aria-expanded="navOpen.toString()"
         class="flex w-full items-center justify-between py-3 text-sm font-medium text-ink focus-visible:outline-none"
       >
-        <span><span class="text-muted">Lessons · </span>{currentLabel}</span>
+        <span>
+          <span class="text-muted">Lessons · </span>
+          {currentLabel}
+        </span>
         <Icon
           name="heroicons:chevron-down"
           class="h-4 w-4 text-muted transition-transform"

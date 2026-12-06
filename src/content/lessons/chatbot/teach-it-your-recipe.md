@@ -3,8 +3,7 @@ title: Teach it your recipe
 order: 6
 summary: Give AdoboBot your own recipe to answer from, and make it handle problems gracefully when the kitchen gets busy.
 serves: Anyone who finished the previous lesson
-time: 35 minutes
-level: Beginner
+minutes: 35
 ingredients:
   - Your adobo-bot folder, with `adobo_chat.py` working
   - Your `.env` file with the Gemini key

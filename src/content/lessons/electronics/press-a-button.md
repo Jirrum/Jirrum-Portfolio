@@ -3,8 +3,7 @@ title: Press a button
 order: 3
 summary: Add a push button to your circuit, so the Arduino can listen to you as well as talk. Then turn it into a light switch that remembers.
 serves: Anyone who finished the first electronics lesson
-time: 30 minutes
-level: Beginner
+minutes: 30
 ingredients:
   - Your Arduino Uno, USB cable and the Arduino IDE
   - The LED and 220 ohm resistor from the first lesson, and a breadboard

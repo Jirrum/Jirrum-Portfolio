@@ -3,8 +3,7 @@ title: Your first chatbot
 order: 1
 summary: Write a small chatbot in Python that answers questions about adobo. No AI needed yet, only rules.
 serves: Anyone
-time: 20 minutes
-level: Beginner
+minutes: 20
 ingredients:
   - Python 3 installed (free, from python.org)
   - A text editor like VS Code

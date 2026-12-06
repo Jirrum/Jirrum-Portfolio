@@ -3,8 +3,7 @@ title: Sort, filter and summarise
 order: 2
 summary: Find answers in a table of sales. Sort it, filter it, and build a summary in a few clicks.
 serves: Anyone who finished the previous lesson
-time: 25 minutes
-level: Beginner
+minutes: 25
 ingredients:
   - A free Google account and a web browser
   - Google Sheets (you’ll make a new sheet)

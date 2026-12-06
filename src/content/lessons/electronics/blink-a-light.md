@@ -3,8 +3,7 @@ title: Blink a light
 order: 1
 summary: Make a light blink with an Arduino. It’s the “hello world” of electronics, and you’ll be surprised how good it feels.
 serves: Anyone curious about electronics
-time: 25 minutes
-level: Beginner
+minutes: 25
 ingredients:
   - An Arduino Uno (or a compatible board) and its USB cable
   - The Arduino IDE, the free program for writing code for the board (arduino.cc)

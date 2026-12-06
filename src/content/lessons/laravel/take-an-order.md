@@ -3,8 +3,7 @@ title: Take an order
 order: 6
 summary: Let a visitor add a dish with a form. Check what they send, show friendly errors, and save it to the database.
 serves: Anyone who finished the previous lesson
-time: 35 minutes
-level: Beginner
+minutes: 35
 ingredients:
   - Your adobo-app project from the previous lesson, with dishes in the database
   - Herd running, so `http://adobo-app.test` opens

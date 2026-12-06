@@ -3,8 +3,7 @@ title: Serve a menu
 order: 2
 summary: Send data to a page and show it with Blade. The kitchen fills in a menu board from a list of dishes.
 serves: Anyone who finished the previous lesson
-time: 25 minutes
-level: Beginner
+minutes: 25
 ingredients:
   - Your adobo-app project from the previous lesson
   - Herd running, so `http://adobo-app.test` opens

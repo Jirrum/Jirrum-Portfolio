@@ -3,8 +3,7 @@ title: Look things up
 order: 5
 summary: Keep your prices in one place, and let orders find them with XLOOKUP. Change a price once, and everything updates.
 serves: Anyone who finished the previous lessons
-time: 30 minutes
-level: Beginner
+minutes: 30
 ingredients:
   - A free Google account and a web browser
   - About 30 minutes

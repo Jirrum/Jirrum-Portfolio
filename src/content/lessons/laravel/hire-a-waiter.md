@@ -3,8 +3,7 @@ title: Hire a waiter
 order: 3
 summary: Move the cooking out of your routes and into a controller. The route takes the order, and the waiter carries it to the kitchen.
 serves: Anyone who finished the previous lesson
-time: 25 minutes
-level: Beginner
+minutes: 25
 ingredients:
   - Your adobo-app project, open in your editor
   - Herd running, so `http://adobo-app.test` opens

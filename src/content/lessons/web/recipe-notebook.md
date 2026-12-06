@@ -3,8 +3,7 @@ title: Keep your recipe notebook
 order: 4
 summary: Save every version of your work with Git, and share it on GitHub, like a notebook of recipes you never lose.
 serves: Anyone who finished lesson 3
-time: 25 minutes
-level: Beginner
+minutes: 25
 ingredients:
   - Your my-adobo-site folder from lesson 3
   - Git installed (free, from git-scm.com)

@@ -1,5 +1,4 @@
 @import 'tailwindcss';
-@plugin '@tailwindcss/typography';
 
 /* dark: now means "inside [data-theme=dark]", for the toggle at the dark-mode station */
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
@@ -18,9 +17,9 @@
   --color-accent-soft: oklch(94% 0.03 254);
 }
 
-[data-theme=dark] {
-  --color-bg: oklch(14.5% 0 0);            /* #0a0a0a, the original's dark page */
-  --color-ink: oklch(97% 0.002 286);        /* #f5f5f7 */
+[data-theme='dark'] {
+  --color-bg: oklch(14.5% 0 0); /* #0a0a0a, the original's dark page */
+  --color-ink: oklch(97% 0.002 286); /* #f5f5f7 */
   --color-muted: oklch(70% 0.015 264);
   --color-border: oklch(32% 0.01 264 / 50%);
   --color-surface: oklch(18% 0.006 264);
@@ -29,14 +28,16 @@
   --color-accent-soft: oklch(28% 0.07 254);
 }
 
-[x-cloak] { display: none !important; }
+[x-cloak] {
+  display: none !important;
+}
 
-@layer base{
-  html{
+@layer base {
+  html {
     scroll-behavior: smooth;
   }
 
-  @media (prefers-reduced-motion: reduce){
+  @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
     }
@@ -47,11 +48,10 @@
     scrollbar-width: thin;
     scrollbar-color: color-mix(in oklch, var(--color-ink) 18%, transparent) transparent;
   }
-  [data-theme=dark] {
+  [data-theme='dark'] {
     color-scheme: dark; /* dark form controls and scrollbars in browsers that ignore the colours above */
   }
 }
-
 
 /*
  * Fade-up for elements marked data-reveal as they scroll into view, and hide again when they
@@ -60,7 +60,9 @@
  */
 @media (prefers-reduced-motion: no-preference) {
   .js-reveal [data-reveal] {
-    transition: opacity 0.8s cubic-bezier(0.22, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.22, 0.7, 0.2, 1);
+    transition:
+      opacity 0.8s cubic-bezier(0.22, 0.7, 0.2, 1),
+      transform 0.8s cubic-bezier(0.22, 0.7, 0.2, 1);
     transition-delay: var(--reveal-delay, 0ms);
   }
 
@@ -69,6 +71,7 @@
     transform: translateY(18px);
   }
 }
+
 /* Lesson text: the plain Markdown parts (headings, paragraphs, quotes). Boxes, lists and
    code boxes bring their own classes from src/plugins/lesson-markdown.mjs. */
 .lesson-body > h2 {

@@ -3,8 +3,7 @@ title: Set the table
 order: 4
 summary: Give every page the same look with a layout, and reuse small pieces with Blade components.
 serves: Anyone who finished the previous lesson
-time: 30 minutes
-level: Beginner
+minutes: 30
 ingredients:
   - Your adobo-app project from the previous lesson
   - Herd running, so `http://adobo-app.test` opens

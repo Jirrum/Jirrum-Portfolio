@@ -3,8 +3,7 @@ title: Meet Gemini
 order: 3
 summary: Get a free Gemini API key, keep it safe, and ask Google’s AI your first question from Python.
 serves: Anyone who finished the previous lesson
-time: 25 minutes
-level: Beginner
+minutes: 25
 ingredients:
   - Python 3.10 or newer, a text editor and a terminal
   - A Google account, to get a free API key

@@ -3,8 +3,7 @@ title: Make it taste good
 order: 2
 summary: Add colour, size and space with Tailwind CSS. Same ingredients, very different dish.
 serves: Anyone who finished lesson 1
-time: 20 minutes
-level: Beginner
+minutes: 20
 ingredients:
   - Your my-adobo-site folder from lesson 1
   - An internet connection (Tailwind loads from the web in this lesson)

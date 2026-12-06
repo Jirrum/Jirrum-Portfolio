@@ -13,7 +13,8 @@ const large = skill.size !== 'third';
 
 // Written out in full so Tailwind can find every class.
 const span = { full: 'lg:col-span-12', half: 'lg:col-span-6', third: 'lg:col-span-4' }[skill.size];
-const columns = { 1: '', 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-3', 4: 'sm:grid-cols-2 lg:grid-cols-4' }[skill.groups.length] ?? '';
+const columns =
+  { 1: '', 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-3', 4: 'sm:grid-cols-2 lg:grid-cols-4' }[skill.groups.length] ?? '';
 // Hover colours, one set per colour, written out in full so Tailwind generates them all.
 const palette = {
   blue: { icon: 'group-hover:text-blue-400', glow: 'bg-blue-500/20' },
@@ -31,6 +32,7 @@ const palette = {
 const groupsClass =
   skill.size === 'full' ? `mt-8 grid gap-8 ${columns}` : skill.size === 'half' ? 'mt-7 space-y-6' : 'mt-6 space-y-6';
 ---
+
 <!-- The wrapper reveals on scroll; the card inside lifts on hover, so the two transitions never clash -->
 <div data-reveal class={span} style={`--reveal-delay: ${delay}ms`}>
   <section
@@ -41,15 +43,24 @@ const groupsClass =
     ]}
   >
     {skill.featured && (
-      <div class="pointer-events-none absolute -top-24 -right-16 h-72 w-72 rounded-full bg-accent/15 blur-3xl" aria-hidden="true"></div>
+      <div
+        class="pointer-events-none absolute -top-24 -right-16 h-72 w-72 rounded-full bg-accent/15 blur-3xl"
+        aria-hidden="true"
+      ></div>
     )}
     <!-- Soft glow in the card's colour, behind the icon, shown on hover -->
     <div
-      class:list={['pointer-events-none absolute -top-20 -left-20 h-56 w-56 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100', palette.glow]}
+      class:list={[
+        'pointer-events-none absolute -top-20 -left-20 h-56 w-56 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100',
+        palette.glow,
+      ]}
       aria-hidden="true"
     ></div>
     {large && (
-      <span class="pointer-events-none absolute top-5 right-7 text-7xl font-semibold tracking-tighter text-ink/7 select-none" aria-hidden="true">
+      <span
+        class="pointer-events-none absolute top-5 right-7 text-7xl font-semibold tracking-tighter text-ink/7 select-none"
+        aria-hidden="true"
+      >
         {count}
       </span>
     )}
@@ -62,13 +73,17 @@ const groupsClass =
         aria-hidden="true"
       />
       <h2 class:list={['mt-5 font-semibold tracking-tight text-ink', large ? 'text-2xl' : 'text-xl']}>{skill.title}</h2>
-      <p class="mt-0.5 text-sm text-muted">{count} {count === 1 ? 'tool' : 'tools'}</p>
+      <p class="mt-0.5 text-sm text-muted">
+        {count} {count === 1 ? 'tool' : 'tools'}
+      </p>
       {skill.description && <p class="mt-4 max-w-md text-[15px] leading-relaxed text-muted">{skill.description}</p>}
 
       <div class={groupsClass}>
         {skill.groups.map((group) => (
           <div>
-            {group.title && <h3 class="text-[11px] font-semibold tracking-wider text-muted uppercase">{group.title}</h3>}
+            {group.title && (
+              <h3 class="text-[11px] font-semibold tracking-wider text-muted uppercase">{group.title}</h3>
+            )}
             <ul class:list={['flex flex-wrap gap-2', group.title && 'mt-3']}>
               {group.tools.map((tool) => (
                 <li class="rounded-full bg-white px-3.5 py-1.5 text-[13px] font-medium text-ink shadow-[0_1px_2px_rgba(0,0,0,0.06)] ring-1 ring-black/4 transition duration-300 hover:-translate-y-px hover:shadow-md dark:bg-white/10 dark:ring-white/10">

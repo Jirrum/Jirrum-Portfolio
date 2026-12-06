@@ -3,8 +3,7 @@ title: Your first spreadsheet
 order: 1
 summary: Turn a grocery list into a spreadsheet that does the counting for you, using Google Sheets.
 serves: Anyone
-time: 20 minutes
-level: Beginner
+minutes: 20
 ingredients:
   - A free Google account
   - A web browser

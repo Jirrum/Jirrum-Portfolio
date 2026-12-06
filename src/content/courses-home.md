@@ -1,6 +1,5 @@
 ---
-# The course list page text. The course cards are added by src/pages/courses/index.astro,
-# and the courses themselves (called paths in the code) live in src/data/docs.ts.
+# The course list page text. The course cards come from src/data/courses.ts.
 title: Learn to build, one recipe at a time
 lead: "Friendly, step-by-step lessons for anyone starting out. Each one is a recipe: what you need, the steps in order, and a way to taste-test your result."
 description: Beginner-friendly lessons on websites, Laravel, chatbots, electronics and data, explained with cooking comparisons.

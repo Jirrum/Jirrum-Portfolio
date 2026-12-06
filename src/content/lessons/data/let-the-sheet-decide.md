@@ -3,8 +3,7 @@ title: Let the sheet decide
 order: 4
 summary: Use IF to make a sheet tell you what to do, and colour the cells that need attention.
 serves: Anyone who finished the previous lessons
-time: 30 minutes
-level: Beginner
+minutes: 30
 ingredients:
   - A free Google account and a web browser
   - About 30 minutes

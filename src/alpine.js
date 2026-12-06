@@ -1,4 +1,5 @@
 export default (Alpine) => {
+  // The footer's email button: copies the address and says "Copied!" for a moment.
   Alpine.data('copyEmail', (email) => ({
     email,
     copied: false,
@@ -6,46 +7,6 @@ export default (Alpine) => {
       await navigator.clipboard.writeText(this.email);
       this.copied = true;
       setTimeout(() => (this.copied = false), 1500);
-    },
-  }));
-
-  // Copy button on a lesson's code box: copies the text of the box's <code>.
-  Alpine.data('copyCode', () => ({
-    copied: false,
-    async copy() {
-      await navigator.clipboard.writeText(this.$root.querySelector('code').textContent);
-      this.copied = true;
-      setTimeout(() => (this.copied = false), 1500);
-    },
-  }));
-
-  // A lesson's ingredients checklist: remembers the ticks per lesson in this browser,
-  // and counts them so the page can say "All set" once everything is gathered.
-  Alpine.data('ingredients', (lesson) => ({
-    total: 0,
-    count: 0,
-
-    init() {
-      const key = `ingredients:${lesson}`;
-      const boxes = [...this.$el.querySelectorAll('input[type="checkbox"]')];
-      // Saved by the item's text, not its position, so editing the list never ticks the wrong item.
-      const name = (box) => box.closest('label').textContent.trim();
-      this.total = boxes.length;
-
-      let saved = [];
-      try {
-        saved = JSON.parse(localStorage.getItem(key)) ?? [];
-      } catch {}
-      boxes.forEach((box) => (box.checked = saved.includes(name(box))));
-      this.count = boxes.filter((box) => box.checked).length;
-
-      this.$el.addEventListener('change', () => {
-        const ticked = boxes.filter((box) => box.checked);
-        this.count = ticked.length;
-        try {
-          localStorage.setItem(key, JSON.stringify(ticked.map(name)));
-        } catch {}
-      });
     },
   }));
 
@@ -86,6 +47,46 @@ export default (Alpine) => {
     select(id) {
       this.pinned = id;
       this.active = id;
+    },
+  }));
+
+  // Copy button on a lesson's code box: copies the text of the box's <code>.
+  Alpine.data('copyCode', () => ({
+    copied: false,
+    async copy() {
+      await navigator.clipboard.writeText(this.$root.querySelector('code').textContent);
+      this.copied = true;
+      setTimeout(() => (this.copied = false), 1500);
+    },
+  }));
+
+  // A lesson's ingredients checklist: remembers the ticks per lesson in this browser,
+  // and counts them so the page can say "All set" once everything is gathered.
+  Alpine.data('ingredients', (lesson) => ({
+    total: 0,
+    count: 0,
+
+    init() {
+      const key = `ingredients:${lesson}`;
+      const boxes = [...this.$el.querySelectorAll('input[type="checkbox"]')];
+      // Saved by the item's text, not its position, so editing the list never ticks the wrong item.
+      const name = (box) => box.closest('label').textContent.trim();
+      this.total = boxes.length;
+
+      let saved = [];
+      try {
+        saved = JSON.parse(localStorage.getItem(key)) ?? [];
+      } catch {}
+      boxes.forEach((box) => (box.checked = saved.includes(name(box))));
+      this.count = boxes.filter((box) => box.checked).length;
+
+      this.$el.addEventListener('change', () => {
+        const ticked = boxes.filter((box) => box.checked);
+        this.count = ticked.length;
+        try {
+          localStorage.setItem(key, JSON.stringify(ticked.map(name)));
+        } catch {}
+      });
     },
   }));
 

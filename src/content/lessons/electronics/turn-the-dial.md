@@ -3,8 +3,7 @@ title: Turn the dial
 order: 5
 summary: Read a knob with a potentiometer, and use it to control how bright a light is.
 serves: Anyone who finished the previous lesson
-time: 30 minutes
-level: Beginner
+minutes: 30
 ingredients:
   - Your Arduino Uno, USB cable and the Arduino IDE
   - 1 potentiometer, about 10k ohms (a small knob with three pins)

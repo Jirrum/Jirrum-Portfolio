@@ -6,5 +6,7 @@
     "astro": "html"
   },
   "html.autoClosingTags": true,
-  "files.autoSave": "afterDelay"
+  "files.autoSave": "onFocusChange",
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true
 }

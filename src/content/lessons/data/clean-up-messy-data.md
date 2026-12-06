@@ -3,8 +3,7 @@ title: Clean up messy data
 order: 6
 summary: Real data is messy. Fix spaces and capital letters, remove duplicates, and split one column into two.
 serves: Anyone who finished the previous lessons
-time: 30 minutes
-level: Beginner
+minutes: 30
 ingredients:
   - A free Google account and a web browser
   - About 30 minutes

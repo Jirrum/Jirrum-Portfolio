@@ -3,11 +3,12 @@
 // course's own page, so this page stays short however many courses there are.
 import Base from '../../layouts/Base.astro';
 import CourseArt from '../../components/CourseArt.astro';
-import { Content as Intro, frontmatter } from '../../content/docs-home.md';
-import { getPaths, courseHref, totalTime } from '../../lib/lessons';
+import { Content as Intro, frontmatter } from '../../content/courses-home.md';
+import { getCourses, courseUrl, totalTime } from '../../lib/lessons';
 
-const courses = await getPaths();
+const courses = await getCourses();
 ---
+
 <Base title="Courses" description={frontmatter.description}>
   <section class="mx-auto max-w-6xl px-4 pt-14 pb-24 sm:px-6 lg:px-8 lg:pt-20">
     <div class="max-w-3xl">
@@ -16,7 +17,7 @@ const courses = await getPaths();
       <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{frontmatter.lead}</p>
 
       <div class="lesson-body">
-        <!-- "Start with the first course…", from src/content/docs-home.md. Each course's own
+        <!-- "Start with the first course…", from src/content/courses-home.md. Each course's own
              intro (like "Why adobo?" for Start cooking) is on its course page. -->
         <Intro />
       </div>
@@ -28,20 +29,22 @@ const courses = await getPaths();
       {courses.map((course, i) => (
         <li data-reveal style={`--reveal-delay: ${(i % 3) * 80}ms`}>
           <a
-            href={courseHref(course.id)}
+            href={courseUrl(course.id)}
             class="group flex h-full flex-col overflow-hidden rounded-2xl bg-surface ring-1 ring-border transition duration-300 hover:-translate-y-0.5 hover:shadow-md hover:ring-ink/15 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
           >
             <CourseArt course={course} class="h-32" />
             <div class="flex flex-1 flex-col p-5">
               <p class="text-xs font-medium text-muted">{course.topic}</p>
-              <h3 class="mt-1 text-lg leading-snug font-semibold tracking-tight text-ink group-hover:text-accent">{course.title}</h3>
+              <h3 class="mt-1 text-lg leading-snug font-semibold tracking-tight text-ink group-hover:text-accent">
+                {course.title}
+              </h3>
               <p class="mt-2 text-sm leading-relaxed text-muted">{course.text}</p>
               <p class="mt-auto flex flex-wrap gap-x-3 gap-y-1 pt-4 text-xs text-muted">
                 <span>{course.lessons.length} lessons</span>
                 <span aria-hidden="true">·</span>
                 <span>{totalTime(course.lessons)}</span>
                 <span aria-hidden="true">·</span>
-                <span>{course.lessons[0].data.level}</span>
+                <span>{course.level}</span>
               </p>
             </div>
           </a>
@@ -51,7 +54,9 @@ const courses = await getPaths();
 
     <div class="lesson-body max-w-3xl">
       <h2>More recipes</h2>
-      <p>New lessons get added over time. Is there a topic you’d like to see? <a href="/#contact">Send me a message</a>.</p>
+      <p>
+        New lessons get added over time. Is there a topic you’d like to see? <a href="/#contact">Send me a message</a>.
+      </p>
     </div>
   </section>
 </Base>
