@@ -88,7 +88,7 @@ python hello_gemini.py
 
 After a second or two, you should see a sentence written by Gemini.
 
-:::map Code | In the kitchen
+:::map[Code | In the kitchen]
 - `load_dotenv()` | Opens the secret drawer and reads your key from `.env`
 - `genai.Client()` | Picks up the phone. It finds `GEMINI_API_KEY` by itself
 - `model="gemini-3.8-flash"` | Which chef you’re calling. “Flash” models are quick and light

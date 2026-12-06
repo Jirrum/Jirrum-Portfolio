@@ -54,7 +54,7 @@ In C1 type `Clean name`, and in C2 type this formula, then drag it down to C6:
 =PROPER(TRIM(A2))
 ```
 
-:::map Function | What it does
+:::map[Function | What it does]
 - `TRIM(A2)` | Removes spaces at the start and end, and squeezes any doubled spaces in the middle into one
 - `PROPER(...)` | Gives every word a capital letter at the start, and makes the rest lowercase
 - `PROPER(TRIM(A2))` | Does both, working from the inside out: trim first, then tidy the capitals

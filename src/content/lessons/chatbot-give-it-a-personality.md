@@ -57,7 +57,7 @@ Run it with `python adobo_bot.py`, and ask something like “why is my adobo too
 
 Look at the four lines of `BRIEFING`. A good briefing usually has these parts:
 
-:::map Part | Example from the briefing
+:::map[Part | Example from the briefing]
 - **Who it is** | “You are AdoboBot, a friendly Filipino home cook who loves adobo.”
 - **How to answer** | “Answer in two or three short sentences, in plain words.”
 - **Its tone** | “Be warm and encouraging.”

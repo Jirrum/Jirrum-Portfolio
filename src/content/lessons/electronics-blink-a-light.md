@@ -51,7 +51,7 @@ Click the **Upload** button (the arrow pointing right) at the top left. After a 
 
 ### 4. What is each part doing?
 
-:::map Code | In the kitchen
+:::map[Code | In the kitchen]
 - `void setup()` | Preheating the pan. It runs once, when the board starts
 - `pinMode(LED_BUILTIN, OUTPUT)` | Decide that this pin will send power out, like choosing the burner
 - `void loop()` | Stirring the pot. It runs again and again, forever
@@ -64,7 +64,7 @@ Click the **Upload** button (the arrow pointing right) at the top left. After a 
 
 The little **L** light is built in. Now add a light you can see. **Always use a resistor with an LED**, because without one the LED can burn out. Turn the board off (unplug the USB cable) and connect the parts like this:
 
-:::map Part | Connect it to
+:::map[Part | Connect it to]
 - The LED’s long leg | One end of the 220 ohm resistor
 - The other end of the resistor | Pin 8 on the Arduino
 - The LED’s short leg | The GND pin on the Arduino

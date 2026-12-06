@@ -28,7 +28,7 @@ A kitchen timer is a small machine with four jobs: a dial to choose the time, a 
 
 Unplug the board first. You’ll use the dial from “Turn the dial”, the button from “Press a button”, and the LED from the first lesson, plus a buzzer:
 
-:::map Part | Connect it to
+:::map[Part | Connect it to]
 - Dial, left pin | 5V on the Arduino
 - Dial, middle pin | A0 on the Arduino
 - Dial, right pin | GND on the Arduino
@@ -169,7 +169,7 @@ Upload it. Turn the dial to about 5, and press the button. The LED lights up, th
 
 ### 5. Read the recipe
 
-:::map Code | In the kitchen
+:::map[Code | In the kitchen]
 - `minutesChosen()` | Read the dial and turn it into a number of minutes, from 1 to 40
 - `digitalRead(buttonPin) == LOW` | Has someone pressed the start button?
 - `startCooking(minutes)` | The whole cooking routine, kept in one place so `loop()` stays short

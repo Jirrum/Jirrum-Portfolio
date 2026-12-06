@@ -73,7 +73,7 @@ Type a message and press Enter. Type `bye` to stop.
 
 ### 5. What is each part doing?
 
-:::map Code | In the kitchen
+:::map[Code | In the kitchen]
 - `input("You: ")` | The waiter asks for your order and waits
 - `.lower()` | Treats “Vinegar” and “vinegar” as the same word
 - `while True:` | Keep serving until someone closes the kitchen

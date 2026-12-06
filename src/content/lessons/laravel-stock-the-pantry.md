@@ -49,7 +49,7 @@ public function up(): void
 }
 ```
 
-:::map Line | What it makes
+:::map[Line | What it makes]
 - `$table->id()` | A number that’s different for every dish, added for you
 - `$table->string('name')` | A column for short text
 - `$table->unsignedInteger('price')` | A whole number that can’t be negative
@@ -144,7 +144,7 @@ App\Models\Dish::find(2)->name
 
 You should see 3, then the one spicy dish, then “Sinigang”. Type `exit` to leave Tinker.
 
-:::note Filled it twice by mistake?
+:::note[Filled it twice by mistake?]
 Running the seeder again adds the dishes again. To wipe the database and start clean, run `php artisan migrate:fresh` and then the seeder command from step 4. It’s safe here, since this is only your practice project.
 :::
 

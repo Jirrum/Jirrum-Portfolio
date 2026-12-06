@@ -58,7 +58,7 @@ Press Enter. It should show 110, the price of Sinigang. Drag the formula down to
 
 Read it as a sentence: “Look for the dish in A2, inside the Dish column of the Menu tab, and bring back the matching value from the Price column.” The `Menu!` part means “on the Menu tab”.
 
-:::map Part | What it means
+:::map[Part | What it means]
 - `A2` | What you’re looking for, the dish on this order
 - `Menu!A2:A5` | Where to look for it, the Dish column on the Menu tab
 - `Menu!B2:B5` | What to bring back from the same row, the price

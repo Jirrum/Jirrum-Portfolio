@@ -83,7 +83,7 @@ Every answer from Gemini comes with an `id`, like a receipt number. The line `pr
 
 The `if previous_id:` check is there because the very first message has no earlier conversation to point to.
 
-:::map Piece | What it does
+:::map[Piece | What it does]
 - `name` and `briefing` | Put the guest’s name into the instructions, like the variable you used in the memory lesson
 - `previous_id` | Holds the receipt number of the latest answer
 - `request = {...}` | Collects everything we’re sending, so we can add the receipt only when we have one
@@ -93,7 +93,7 @@ The `if previous_id:` check is there because the very first message has no earli
 
 The system instruction is sent again with every message. That’s on purpose, since the briefing applies to each turn, so don’t remove it from the loop.
 
-:::note Where does the memory live?
+:::note[Where does the memory live?]
 By default, Google keeps your conversation on its servers for a while, which is what lets the receipt number work. That means you shouldn’t type anything private into your bot, like passwords or personal details. The settings and how long conversations are kept are in Google’s Gemini API documentation.
 :::
 

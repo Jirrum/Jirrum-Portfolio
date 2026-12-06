@@ -49,7 +49,7 @@ Save and refresh, then click the button. The number goes up each time. That’s 
 
 ### 3. How does it work?
 
-:::map Alpine says | In the kitchen
+:::map[Alpine says | In the kitchen]
 - `x-data="{ garlic: 1 }"` | The pot’s memory: it remembers there is 1 clove of garlic
 - `x-text="garlic"` | Show what’s in the pot right now
 - `@click="garlic++"` | When someone clicks, add one more clove

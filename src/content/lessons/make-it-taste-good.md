@@ -66,7 +66,7 @@ Save and refresh. The page is now centred, has breathing room, and looks much mo
 
 ### 4. What did those spices do?
 
-:::map Class | What it does
+:::map[Class | What it does]
 - `text-4xl` | Makes the text big
 - `font-bold` | Makes the text bold
 - `text-orange-600` | Colours the text orange (a shade from light 100 to dark 900)

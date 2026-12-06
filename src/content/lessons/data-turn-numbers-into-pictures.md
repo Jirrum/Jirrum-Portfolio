@@ -65,7 +65,7 @@ E3: Sinigang    F3: =C9
 
 Select cells E1 to F3, and choose **Insert > Chart**. Set the type to **Pie chart**. You now see how the week’s plates were shared between the two dishes.
 
-:::map Chart type | Best for
+:::map[Chart type | Best for]
 - Column chart | Comparing separate things, like sales on each day
 - Line chart | Showing how something changes over time, like sales through the week
 - Pie chart | Showing how a total is shared, but only for a few slices

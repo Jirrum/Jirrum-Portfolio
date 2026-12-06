@@ -27,14 +27,14 @@ An ultrasonic sensor does the same with a sound too high for us to hear. It send
 
 The HC-SR04 has four pins. With the board unplugged, connect them like this:
 
-:::map Sensor pin | Connect it to
+:::map[Sensor pin | Connect it to]
 - VCC | 5V on the Arduino
 - Trig | Pin 9
 - Echo | Pin 10
 - GND | GND on the Arduino
 :::
 
-:::note Using an ESP32 or ESP8266?
+:::note[Using an ESP32 or ESP8266?]
 The HC-SR04 sends a 5 volt signal on its Echo pin. ESP32 and ESP8266 boards only accept 3.3 volts on their pins, so they need a small voltage divider or a level shifter between Echo and the board. This lesson uses an Arduino Uno to keep it simple.
 :::
 
@@ -78,7 +78,7 @@ Hold your hand in front of the sensor and move it closer and farther. New readin
 
 ### 4. What is each part doing?
 
-:::map Code | In the kitchen
+:::map[Code | In the kitchen]
 - `trigPin` set to HIGH for 10 microseconds | The knock: a short burst of sound goes out
 - `pulseIn(echoPin, HIGH)` | Listen, and time how long the echo takes to come back
 - `duration * 0.034 / 2` | Turn that time into centimetres

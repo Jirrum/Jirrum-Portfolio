@@ -70,7 +70,7 @@ A13: Most expensive item  D13: =MAX(D2:D11)
 A14: Average per item     D14: =AVERAGE(D2:D11)
 ```
 
-:::map Formula | What it does
+:::map[Formula | What it does]
 - `=SUM(D2:D11)` | Adds up every number from D2 down to D11
 - `=MAX(D2:D11)` | Finds the biggest number in that range
 - `=AVERAGE(D2:D11)` | Works out the average of those numbers

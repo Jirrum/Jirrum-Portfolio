@@ -29,7 +29,7 @@ Herd is like moving into that kitchen already set up. The stove is lit and the t
 
 Download Herd from herd.laravel.com, run the installer, then open Herd once so it can finish setting up. It downloads a recent version of PHP and keeps a small server running quietly in the background. You’ll see its icon in the system tray on Windows, or the menu bar on Mac.
 
-:::note Using Linux?
+:::note[Using Linux?]
 Herd is only for Windows and Mac. On Linux, install PHP, Composer and the Laravel installer with the install command on the Laravel website (search for “Laravel installation”), then follow the same steps. The only difference is how you open the site: run `php artisan serve` inside your project, and use `http://127.0.0.1:8000` wherever this lesson says `http://adobo-app.test`.
 :::
 
@@ -62,7 +62,7 @@ The two extras at the end make your choices up front, so the installer doesn’t
 
 The installer then asks a couple of questions. Answer them like this, so you get plain Laravel and nothing extra:
 
-:::map Question | Your answer
+:::map[Question | Your answer]
 - Do you want to use a starter kit? | **No**
 - Which frontend stack do you want to build on? | **Blade** (press Enter)
 :::
@@ -96,7 +96,7 @@ Why does that address work? Every project inside the `Herd` folder is served at 
 
 You don’t need to understand everything yet. Just know where the main things live:
 
-:::map Folder or file | What it is
+:::map[Folder or file | What it is]
 - `routes/web.php` | The menu of addresses your site answers to
 - `resources/views` | The plates: the pages people see
 - `app` | The recipes: the code that decides what to do

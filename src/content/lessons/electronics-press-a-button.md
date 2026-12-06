@@ -29,7 +29,7 @@ Unplug the board. Keep the LED and resistor circuit from the first lesson, with 
 
 A push button has four legs, which are joined in two pairs inside. Place it across the gap in the middle of the breadboard, so two legs are on the left side and two are on the right. Then connect:
 
-:::map Part | Connect it to
+:::map[Part | Connect it to]
 - A button leg on the left side | Pin 2 on the Arduino
 - A button leg on the right side | GND on the Arduino
 :::
@@ -64,7 +64,7 @@ Upload it. The light should be on for as long as you hold the button down.
 
 It feels backwards, but it makes the wiring simple:
 
-:::map Piece | What it does
+:::map[Piece | What it does]
 - `INPUT_PULLUP` | Switches on the pull-up resistor, which gently pulls the pin up to HIGH when nothing else is touching it
 - Button not pressed | The pin is pulled up, so `digitalRead` gives HIGH
 - Button pressed | The button connects the pin to GND, so `digitalRead` gives LOW
@@ -102,7 +102,7 @@ void loop() {
 
 Upload it. Press once and the light turns on and stays on. Press again and it turns off.
 
-:::map Code | In the kitchen
+:::map[Code | In the kitchen]
 - `ledOn` | A sticky note that says whether the light is currently on
 - `wasPressed` | A note of what the button was doing a moment ago
 - `isPressed && !wasPressed` | “It’s pressed now, and it wasn’t before”: the moment of the press, not the whole time it’s held

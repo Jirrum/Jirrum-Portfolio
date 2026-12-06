@@ -62,7 +62,7 @@ And in F2, this to count how many adobo orders there were:
 =COUNTIF(A2:A9, "Adobo")
 ```
 
-:::map Formula | What it does
+:::map[Formula | What it does]
 - `=SUMIF(A2:A9, "Adobo", D2:D9)` | Looks in A2 to A9 for “Adobo”, and adds up the matching Totals
 - `=COUNTIF(A2:A9, "Adobo")` | Counts how many cells in A2 to A9 say “Adobo”
 :::

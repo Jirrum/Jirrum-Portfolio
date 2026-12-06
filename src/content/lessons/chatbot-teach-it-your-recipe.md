@@ -125,7 +125,7 @@ Look at the new `try` and `except` block. Python tries the risky line. If anythi
 
 We catch every kind of error here to keep things simple. Bigger programs catch specific kinds, and handle each one differently. Notice that `previous_id` is only updated after a successful answer, so one failed request doesn’t break the conversation’s memory.
 
-:::map Code | In the kitchen
+:::map[Code | In the kitchen]
 - `Path("recipe.txt").read_text()` | Takes the recipe card out of the drawer
 - `Answer ONLY from the recipe card` | The rule that keeps the bot from inventing details
 - `try:` | Attempt the risky step, calling Gemini

@@ -85,7 +85,7 @@ To add a second rule, click **Add another rule**. Use **Text is exactly** `Last 
 
 The colours now follow the words. If the data changes, the colours update too.
 
-:::map Idea | What it does
+:::map[Idea | What it does]
 - `=IF(test, yes, no)` | Chooses between two answers, depending on a question
 - A nested `IF` | Asks a second question when the first one is a “no”
 - `=COUNTIF(range, "text")` | Counts how many cells match

@@ -91,7 +91,7 @@ Route::get('/menu/{id}', [DishController::class, 'show'])
     ->name('dishes.show');
 ```
 
-:::map Piece | What it does
+:::map[Piece | What it does]
 - `[DishController::class, 'index']` | “When this address is asked for, send it to the index method of DishController”
 - `{id}` | A blank in the address. `/menu/2` fills it with 2 and passes it to the method
 - `->whereNumber('id')` | Only accept numbers here, so `/menu/soup` is a “not found”

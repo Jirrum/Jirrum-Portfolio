@@ -71,7 +71,7 @@ The `.blade.php` ending tells Laravel this is a Blade view.
 
 ### 3. Read the board
 
-:::map Blade | What it does
+:::map[Blade | What it does]
 - `{{ $dish['name'] }}` | Prints a value, and does it safely
 - `@foreach ... @endforeach` | Repeats a piece of HTML once for each dish
 - `@if ... @endif` | Shows something only when a condition is true

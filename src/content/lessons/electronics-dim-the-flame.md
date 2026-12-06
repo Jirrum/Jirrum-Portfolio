@@ -25,7 +25,7 @@ An Arduino pin can only be fully on or fully off, too. But if it switches thousa
 
 Only some pins on the Uno can do this trick. They’re marked with a small wave, `~`, on the board: 3, 5, 6, 9, 10 and 11. Unplug the board and connect the LED like this:
 
-:::map Part | Connect it to
+:::map[Part | Connect it to]
 - The LED’s long leg | One end of the 220 ohm resistor
 - The other end of the resistor | Pin 9 on the Arduino
 - The LED’s short leg | The GND pin on the Arduino
@@ -82,7 +82,7 @@ void loop() {
 
 Upload it. The light now slowly glows brighter, then fades back down, like something breathing.
 
-:::map Code | In the kitchen
+:::map[Code | In the kitchen]
 - `for (int level = 0; level <= 255; level++)` | Turn the dial up one notch at a time, from 0 to 255
 - `analogWrite(ledPin, level)` | Set the flame to that level
 - `delay(5)` | Wait 5 milliseconds before the next notch, so the change is smooth

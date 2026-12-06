@@ -131,7 +131,7 @@ Create `resources/views/create.blade.php`:
 </x-layout>
 ```
 
-:::map Piece | What it does
+:::map[Piece | What it does]
 - `method="POST"` | Sends the form’s values in the background, rather than in the address
 - `@csrf` | Adds a hidden secret code that proves the form came from your own site. Without it, Laravel refuses the form with a “419 Page Expired” page
 - `old('name')` | Puts back what the guest typed, if the form comes back with errors
@@ -189,7 +189,7 @@ Try a price like `abc` or `-5`. You should get a friendly error and your name sh
 If you see “419 Page Expired”, taste and adjust: the form is missing `@csrf`. If you see “Add [name] to fillable property to allow mass assignment”, check that `$fillable` in `app/Models/Dish.php` lists `name`, `price` and `spicy`.
 :::
 
-:::note Anyone can add dishes right now
+:::note[Anyone can add dishes right now]
 There’s no login yet, so anyone who can open your site can add a dish. That’s fine while you practise on your own computer. Before putting something like this on the internet, you’d add a login. Laravel has ready-made options for that, and it’s a topic for another day.
 :::
 

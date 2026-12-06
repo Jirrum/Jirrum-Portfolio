@@ -27,7 +27,7 @@ It gives the Arduino a voltage that goes smoothly from 0 to 5 volts as you turn 
 
 A potentiometer has three pins. With the board unplugged, connect them like this, keeping the LED circuit on pin 9 from the last lesson:
 
-:::map Potentiometer pin | Connect it to
+:::map[Potentiometer pin | Connect it to]
 - Left pin | 5V on the Arduino
 - Middle pin | A0 on the Arduino
 - Right pin | GND on the Arduino
@@ -88,7 +88,7 @@ void loop() {
 }
 ```
 
-:::map Code | In the kitchen
+:::map[Code | In the kitchen]
 - `analogRead(dialPin)` | Read where the dial is pointing, from 0 to 1023
 - `map(reading, 0, 1023, 0, 255)` | Turn a number on the 0 to 1023 scale into the same place on the 0 to 255 scale, like converting cups to millilitres
 - `analogWrite(ledPin, brightness)` | Set the light to that brightness
