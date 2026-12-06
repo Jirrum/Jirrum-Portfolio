@@ -1,10 +1,51 @@
 ---
 import Docs from '../../layouts/Docs.astro';
+import { Content as Intro, frontmatter } from '../../content/docs-home.md';
+import { getPaths, lessonHref } from '../../lib/lessons';
+
+const paths = await getPaths();
 ---
-<Docs title="Docs" current="home" currentLabel="Docs home">
+<Docs title="Docs" description={frontmatter.description} current="home" currentLabel="Docs home">
   <section class="pt-10 lg:pt-16">
     <p class="text-xs font-semibold tracking-wider text-accent uppercase">Docs</p>
-    <h1 class="mt-3 text-4xl font-semibold tracking-tight text-balance text-ink sm:text-5xl">Learn to build, one recipe at a time</h1>
-    <!-- The rest of the Docs home comes in step 6 -->
+    <h1 class="mt-3 text-4xl font-semibold tracking-tight text-balance text-ink sm:text-5xl">{frontmatter.title}</h1>
+    <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{frontmatter.lead}</p>
   </section>
+
+  <div class="lesson-body">
+    <!-- Intro, "Why adobo?", the kitchen map and "Pick a path", from src/content/docs-home.md -->
+    <Intro />
+
+    <!-- One block per path, each lesson a numbered card -->
+    {paths.map((path) => (
+      <div class="mt-10">
+        <h3 class="text-xl font-semibold tracking-tight text-ink">{path.title}</h3>
+        <p class="mt-1 text-[15px] leading-relaxed text-muted">{path.text}</p>
+        <ol class="mt-4 space-y-3">
+          {path.lessons.map((lesson) => (
+            <li>
+              <a
+                href={lessonHref(lesson.id)}
+                class="group flex items-center gap-4 rounded-2xl bg-surface p-5 ring-1 ring-border transition duration-300 hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+              >
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-semibold text-white">
+                  {lesson.data.order}
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block font-semibold text-ink group-hover:text-accent">{lesson.data.title}</span>
+                  <span class="mt-0.5 block text-sm leading-relaxed text-muted">{lesson.data.summary}</span>
+                </span>
+                <span class="hidden shrink-0 rounded-full bg-white px-3 py-1 text-xs font-medium text-muted ring-1 ring-border sm:block dark:bg-white/5">
+                  {lesson.data.time}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    ))}
+
+    <h2>More recipes</h2>
+    <p>New lessons get added over time. Is there a topic you’d like to see? <a href="/#contact">Send me a message</a>.</p>
+  </div>
 </Docs>
