@@ -4,6 +4,8 @@
 // Code blocks: ```html index.html  -> dark box labelled "index.html" with a Copy button
 //              ```text composer.json -> same box, no Copy button (for output and file contents)
 //
+// Lists:       top-level bullets -> card with ticks; numbered -> blue number circles
+//
 // Boxes (Sätteri's directive syntax):
 //   :::analogy           amber "In the kitchen" box
 //   :::taste             green "Taste test" box
@@ -39,6 +41,55 @@ const el = (tag, className, children = []) => ({
   children,
 });
 const text = (value) => ({ type: 'text', value });
+
+// The small blue tick in front of each item of a top-level bullet list.
+const tick = () => ({
+  type: 'box',
+  data: {
+    hName: 'svg',
+    hProperties: { className: 'mt-1.5 h-3.5 w-3.5 shrink-0 text-accent', viewBox: '0 0 20 20', fill: 'none', 'aria-hidden': 'true' },
+  },
+  children: [
+    {
+      type: 'box',
+      data: {
+        hName: 'path',
+        hProperties: { d: 'M4 10l4 4 8-8', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' },
+      },
+      children: [],
+    },
+  ],
+});
+
+// A list item's content: the words of a one-paragraph item, or its blocks when it has more.
+const itemContent = (item) =>
+  item.children.length === 1 && item.children[0].type === 'paragraph' ? item.children[0].children : item.children;
+
+// Lists directly in the lesson (not inside a box): bullets become a card of ticks
+// (like "What you learned"), numbered lists get blue number circles.
+function lessonList(node) {
+  if (node.ordered) {
+    return el(
+      'ol',
+      'mt-6 space-y-3',
+      node.children.map((item, i) =>
+        el('li', 'flex items-start gap-3 text-[17px] leading-8 text-ink/80', [
+          el('span', 'mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-semibold text-white', [
+            text(String((node.start ?? 1) + i)),
+          ]),
+          el('span', '', itemContent(item)),
+        ]),
+      ),
+    );
+  }
+  return el(
+    'ul',
+    'mt-6 space-y-3 rounded-2xl bg-surface p-6 ring-1 ring-border',
+    node.children.map((item) =>
+      el('li', 'flex items-start gap-3 text-[15px] leading-relaxed text-ink', [tick(), el('span', '', itemContent(item))]),
+    ),
+  );
+}
 
 // A [title] arrives as the first child: a paragraph marked directiveLabel.
 function takeLabel(node) {
@@ -161,6 +212,10 @@ export const lessonCode = defineMdastPlugin({
 
 export const lessonBoxes = defineMdastPlugin({
   name: 'lesson-boxes',
+  list(node, ctx) {
+    // Lists inside a box or a map are handled by that box.
+    if (ctx.parent(node)?.type === 'root') ctx.replaceNode(node, lessonList(node));
+  },
   containerDirective(node, ctx) {
     ctx.replaceNode(node, node.name === 'map' ? map(node) : box(node));
   },
