@@ -10,7 +10,7 @@ export type Skill = {
   id: string; // anchor, e.g. /skills#fullstack
   title: string;
   icon: string; // Heroicons name, or a local icon from src/icons
-  color: Color; // icon tile and hover glow
+  color: Color; // icon and glow colour on hover
   size: 'full' | 'half' | 'third'; // width on large screens
   featured?: boolean; // blue gradient and glow
   description?: string;
@@ -62,15 +62,16 @@ export const skills: Skill[] = [
     groups: [
       { title: 'Language', tools: ['C++'] },
       { title: 'Boards', tools: ['ESP32', 'ESP8266', 'Arduino Uno R3'] },
-      { title: 'Components', tools: ['HC-SR04', 'Servo', 'Motor Driver', 'LCD', '320 x 240 LCD TFT Touch'], more: true },
+      { title: 'Components', tools: ['HC-SR04', 'Servo', 'Motor Driver', 'LCD', '320 x 240 LCD TFT Touch', 'Ai-Thinker VC-02'], more: true },
+      { title: 'Design and simulation', tools: ['KiCad', 'Tinkercad'] },
     ],
   },
-  { id: '3d-artist', title: '3D Artist', icon: 'heroicons:cube', color: 'pink', size: 'third', groups: [{ tools: ['Blender', 'SOLIDWORKS', 'Fusion 360'] }] },
+  { id: '3d-artist', title: '3D Artist', icon: 'heroicons:cube', color: 'pink', size: 'third', groups: [{ tools: ['Blender', 'SOLIDWORKS', 'Fusion 360', 'Planner 5D'] }] },
   { id: 'graphics-design', title: 'Graphics and Design', icon: 'heroicons:pencil', color: 'orange', size: 'third', groups: [{ tools: ['Adobe', 'Corel', 'Figma'] }] },
   { id: 'video-editing', title: 'Video Editing', icon: 'heroicons:video-camera', color: 'red', size: 'third', groups: [{ tools: ['CapCut'] }] },
   { id: 'desktop-software', title: 'Desktop Software', icon: 'heroicons:computer-desktop', color: 'cyan', size: 'third', groups: [{ tools: ['Electron.js', 'Rust', 'Turing'] }] },
-  { id: 'problem-solving', title: 'Problem Solving', icon: 'target', color: 'lime', size: 'third', groups: [{ tools: ['LeetCode'] }] },
-  { id: 'productivity', title: 'Productivity', icon: 'heroicons:document-text', color: 'sky', size: 'third', groups: [{ tools: ['Google Docs'] }] },
+  { id: 'problem-solving', title: 'Problem Solving', icon: 'target', color: 'lime', size: 'third', groups: [{ tools: ['LeetCode', 'Human Benchmark'] }] },
+  { id: 'productivity', title: 'Productivity', icon: 'heroicons:document-text', color: 'sky', size: 'third', groups: [{ tools: ['Google Docs', 'Obsidian', 'Jirrum Academy'] }] },
 ];
 
 // Tools in one skill, and unique tools across all of them (Python appears three times but counts once).
