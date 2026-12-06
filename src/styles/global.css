@@ -41,6 +41,15 @@
       scroll-behavior: auto;
     }
   }
+
+  /* Thin, quiet scrollbars everywhere (the page and the sidebars): a faint thumb on no track. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklch, var(--color-ink) 18%, transparent) transparent;
+  }
+  [data-theme=dark] {
+    color-scheme: dark; /* dark form controls and scrollbars in browsers that ignore the colours above */
+  }
 }
 
 
