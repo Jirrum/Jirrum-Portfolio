@@ -3,17 +3,17 @@ import tailwindcss from '@tailwindcss/vite';
 import alpinejs from '@astrojs/alpinejs';
 import icon from 'astro-icon';
 import { satteri } from '@astrojs/markdown-satteri';
-import { lessonBoxes } from './src/plugins/lesson-boxes.mjs';
+import { lessonCode, lessonBoxes } from './src/plugins/lesson-markdown.mjs';
 
 export default defineConfig({
   site: 'https://jirrum-portfolio.vercel.app', // your real URL later
   integrations: [alpinejs({ entrypoint: '/src/alpine' }), icon()],
   markdown: {
-    // Sätteri is Astro's Markdown engine. `directive` lets it read the lessons' ::: boxes,
-    // and lessonBoxes turns each box into styled HTML.
+    // Sätteri is Astro's Markdown engine. `directive` lets it read the lessons' ::: boxes.
+    // Our two plugins style the code blocks, then the boxes (the order matters).
     processor: satteri({
       features: { directive: true },
-      mdastPlugins: [lessonBoxes],
+      mdastPlugins: [lessonCode, lessonBoxes],
     }),
   },
   vite: { plugins: [tailwindcss()] },

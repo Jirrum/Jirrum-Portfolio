@@ -9,6 +9,16 @@ export default (Alpine) => {
     },
   }));
 
+  // Copy button on a lesson's code box: copies the text of the box's <code>.
+  Alpine.data('copyCode', () => ({
+    copied: false,
+    async copy() {
+      await navigator.clipboard.writeText(this.$root.querySelector('code').textContent);
+      this.copied = true;
+      setTimeout(() => (this.copied = false), 1500);
+    },
+  }));
+
   // Highlights the sidebar link of the section being read.
   Alpine.data('scrollSpy', () => ({
     active: '',

@@ -1,6 +1,10 @@
-// Turns the lessons' ::: boxes into styled HTML. Sätteri parses the ::: syntax
-// (features.directive in astro.config.mjs); this plugin decides what each box looks like.
+// Styles the lessons' Markdown. Sätteri parses it (astro.config.mjs); this plugin decides what
+// the special parts look like.
 //
+// Code blocks: ```html index.html  -> dark box labelled "index.html" with a Copy button
+//              ```text composer.json -> same box, no Copy button (for output and file contents)
+//
+// Boxes (Sätteri's directive syntax):
 //   :::analogy           amber "In the kitchen" box
 //   :::taste             green "Taste test" box
 //   :::own               blue "Make it your own" box
@@ -105,11 +109,55 @@ function box(node) {
   ]);
 }
 
+// A dark code box. The word after ``` is the language; anything after it is the label.
+function codeBlock(node) {
+  const lang = node.lang ?? '';
+  const copyable = lang !== 'text';
+  const label = node.meta || (copyable ? lang : 'output') || 'code';
+  const header = [el('span', 'font-mono', [text(label)])];
+  if (copyable) {
+    header.push({
+      type: 'box',
+      data: {
+        hName: 'button',
+        hProperties: {
+          type: 'button',
+          'x-on:click': 'copy()',
+          'aria-label': 'Copy this code',
+          className:
+            'rounded-md px-2 py-1 font-medium text-white/70 transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none',
+        },
+      },
+      children: [
+        { type: 'box', data: { hName: 'span', hProperties: { 'x-text': "copied ? 'Copied!' : 'Copy'", 'aria-live': 'polite' } }, children: [text('Copy')] },
+      ],
+    });
+  }
+  const wrapper = el('div', 'mt-5 overflow-hidden rounded-2xl bg-[#1d1d1f] ring-1 ring-black/10 dark:ring-white/10', [
+    el('div', 'flex items-center justify-between gap-3 border-b border-white/10 px-4 py-2 text-xs text-white/60', header),
+    el('pre', 'overflow-x-auto px-4 py-4 text-[13px] leading-relaxed text-white/90', [el('code', '', [text(node.value)])]),
+  ]);
+  if (copyable) wrapper.data.hProperties['x-data'] = 'copyCode';
+  return wrapper;
+}
+
 // Puts back text the directive syntax swallowed, like "10:30" or "Note:this".
 function restore(node, colons) {
   const label = node.children?.length ? node.children : [];
   return [text(colons + node.name), ...label];
 }
+
+// Two passes, in this order (see astro.config.mjs). Code goes first, so when a box is built
+// around a code block, that block is already styled and simply moves into the box.
+export const lessonCode = defineMdastPlugin({
+  name: 'lesson-code',
+  code(node, ctx) {
+    ctx.replaceNode(node, codeBlock(node));
+  },
+  inlineCode(node, ctx) {
+    ctx.replaceNode(node, el('code', 'rounded-md bg-surface px-1.5 py-0.5 font-mono text-[0.9em] text-ink ring-1 ring-border', [text(node.value)]));
+  },
+});
 
 export const lessonBoxes = defineMdastPlugin({
   name: 'lesson-boxes',
