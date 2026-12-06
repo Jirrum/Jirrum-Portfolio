@@ -97,7 +97,10 @@ const card = 'group block rounded-2xl bg-surface p-5 ring-1 ring-border transiti
 
   <div class="lesson-body max-w-2xl">
     <Content />
+  </div>
 
+  <!-- Outside .lesson-body, so the lesson's link style (underline on hover) doesn't reach these cards -->
+  <div class="max-w-2xl">
     <nav aria-label="Lesson navigation" class="mt-14 grid gap-4 border-t border-border pt-8 sm:grid-cols-2">
       <a href={back.href} class={card}>
         <span class="text-xs font-medium text-muted">{back.label}</span>

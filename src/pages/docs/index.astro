@@ -15,8 +15,11 @@ const paths = await getPaths();
   <div class="lesson-body">
     <!-- Intro, "Why adobo?", the kitchen map and "Pick a path", from src/content/docs-home.md -->
     <Intro />
+  </div>
 
-    <!-- One block per path, each lesson a numbered card -->
+  <!-- One block per path, each lesson a numbered card. Outside .lesson-body, so the
+       lesson link style (underline on hover) doesn't reach the cards. -->
+  <div>
     {paths.map((path) => (
       <div class="mt-10">
         <h3 class="text-xl font-semibold tracking-tight text-ink">{path.title}</h3>
@@ -44,7 +47,9 @@ const paths = await getPaths();
         </ol>
       </div>
     ))}
+  </div>
 
+  <div class="lesson-body">
     <h2>More recipes</h2>
     <p>New lessons get added over time. Is there a topic you’d like to see? <a href="/#contact">Send me a message</a>.</p>
   </div>
