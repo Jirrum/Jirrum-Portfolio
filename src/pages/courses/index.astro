@@ -1,99 +1,57 @@
 ---
-import Docs from '../../layouts/Docs.astro';
+// The course list: the intro, then one card per course. Each card opens that
+// course's own page, so this page stays short however many courses there are.
+import Base from '../../layouts/Base.astro';
+import CourseArt from '../../components/CourseArt.astro';
 import { Content as Intro, frontmatter } from '../../content/docs-home.md';
-import { Icon } from 'astro-icon/components';
-import { getPaths, lessonHref, totalTime } from '../../lib/lessons';
+import { getPaths, courseHref, totalTime } from '../../lib/lessons';
 
-const paths = await getPaths();
-
-// Full class names per colour, so Tailwind can find them (see the Skills cards).
-const palette = {
-  sky: { art: 'from-sky-500/25 to-sky-500/5', icon: 'text-sky-500 dark:text-sky-400' },
-  rose: { art: 'from-rose-500/25 to-rose-500/5', icon: 'text-rose-500 dark:text-rose-400' },
-  violet: { art: 'from-violet-500/25 to-violet-500/5', icon: 'text-violet-500 dark:text-violet-400' },
-  amber: { art: 'from-amber-500/25 to-amber-500/5', icon: 'text-amber-500 dark:text-amber-400' },
-  emerald: { art: 'from-emerald-500/25 to-emerald-500/5', icon: 'text-emerald-500 dark:text-emerald-400' },
-};
+const courses = await getPaths();
 ---
-<Docs title="Courses" description={frontmatter.description} current="home" currentLabel="All courses">
-  <section class="pt-10 lg:pt-16">
-    <p class="text-xs font-semibold tracking-wider text-accent uppercase">Courses</p>
-    <h1 class="mt-3 text-4xl font-semibold tracking-tight text-balance text-ink sm:text-5xl">{frontmatter.title}</h1>
-    <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{frontmatter.lead}</p>
-  </section>
+<Base title="Courses" description={frontmatter.description}>
+  <section class="mx-auto max-w-6xl px-4 pt-14 pb-24 sm:px-6 lg:px-8 lg:pt-20">
+    <div class="max-w-3xl">
+      <p class="text-xs font-semibold tracking-wider text-accent uppercase">Courses</p>
+      <h1 class="mt-3 text-4xl font-semibold tracking-tight text-balance text-ink sm:text-5xl">{frontmatter.title}</h1>
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{frontmatter.lead}</p>
 
-  <div class="lesson-body">
-    <!-- Intro, "Why adobo?", the kitchen map and "Pick a course", from src/content/docs-home.md -->
-    <Intro />
-  </div>
-
-  <!-- The course cards: one per course, like a course catalogue. Each one jumps to its
-       lesson list below. -->
-  <ul class="mt-8 grid gap-5 sm:grid-cols-2">
-    {paths.map((path, i) => (
-      <li data-reveal style={`--reveal-delay: ${(i % 2) * 80}ms`}>
-        <a
-          href={`#${path.id}`}
-          class="group flex h-full flex-col overflow-hidden rounded-2xl bg-surface ring-1 ring-border transition duration-300 hover:-translate-y-0.5 hover:shadow-md hover:ring-ink/15 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
-        >
-          <div class:list={['relative flex h-32 items-center justify-center bg-linear-to-br', palette[path.color].art]}>
-            <Icon name={path.icon} class:list={['h-14 w-14 transition-transform duration-300 group-hover:scale-110', palette[path.color].icon]} />
-            <span class="absolute top-3 left-3 rounded-full bg-bg/80 px-2.5 py-1 text-[11px] font-semibold text-ink backdrop-blur">
-              Course {i + 1}
-            </span>
-          </div>
-          <div class="flex flex-1 flex-col p-5">
-            <p class="text-xs font-medium text-muted">{path.topic}</p>
-            <h3 class="mt-1 text-lg leading-snug font-semibold tracking-tight text-ink group-hover:text-accent">{path.title}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-muted">{path.text}</p>
-            <p class="mt-auto flex flex-wrap gap-x-3 gap-y-1 pt-4 text-xs text-muted">
-              <span>{path.lessons.length} lessons</span>
-              <span aria-hidden="true">·</span>
-              <span>{totalTime(path.lessons)}</span>
-              <span aria-hidden="true">·</span>
-              <span>{path.lessons[0].data.level}</span>
-            </p>
-          </div>
-        </a>
-      </li>
-    ))}
-  </ul>
-
-  <!-- One block per course, each lesson a numbered card. Outside .lesson-body, so the
-       lesson link style (underline on hover) doesn't reach the cards. -->
-  <div>
-    {paths.map((path) => (
-      <div id={path.id} class="mt-14 scroll-mt-28">
-        <p class="text-xs font-semibold tracking-wider text-accent uppercase">{path.topic}</p>
-        <h3 class="mt-1 text-xl font-semibold tracking-tight text-ink">{path.title}</h3>
-        <p class="mt-1 text-[15px] leading-relaxed text-muted">{path.text}</p>
-        <ol class="mt-4 space-y-3">
-          {path.lessons.map((lesson) => (
-            <li>
-              <a
-                href={lessonHref(lesson.id)}
-                class="group flex items-center gap-4 rounded-2xl bg-surface p-5 ring-1 ring-border transition duration-300 hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
-              >
-                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-semibold text-white">
-                  {lesson.data.order}
-                </span>
-                <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-ink group-hover:text-accent">{lesson.data.title}</span>
-                  <span class="mt-0.5 block text-sm leading-relaxed text-muted">{lesson.data.summary}</span>
-                </span>
-                <span class="hidden shrink-0 rounded-full bg-white px-3 py-1 text-xs font-medium text-muted ring-1 ring-border sm:block dark:bg-white/5">
-                  {lesson.data.time}
-                </span>
-              </a>
-            </li>
-          ))}
-        </ol>
+      <div class="lesson-body">
+        <!-- "Start with the first course…", from src/content/docs-home.md. Each course's own
+             intro (like "Why adobo?" for Start cooking) is on its course page. -->
+        <Intro />
       </div>
-    ))}
-  </div>
+    </div>
 
-  <div class="lesson-body">
-    <h2>More recipes</h2>
-    <p>New lessons get added over time. Is there a topic you’d like to see? <a href="/#contact">Send me a message</a>.</p>
-  </div>
-</Docs>
+    <!-- One card per course. Outside .lesson-body, so the lesson link style
+         (underline on hover) doesn't reach the cards. -->
+    <ul class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {courses.map((course, i) => (
+        <li data-reveal style={`--reveal-delay: ${(i % 3) * 80}ms`}>
+          <a
+            href={courseHref(course.id)}
+            class="group flex h-full flex-col overflow-hidden rounded-2xl bg-surface ring-1 ring-border transition duration-300 hover:-translate-y-0.5 hover:shadow-md hover:ring-ink/15 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+          >
+            <CourseArt course={course} class="h-32" />
+            <div class="flex flex-1 flex-col p-5">
+              <p class="text-xs font-medium text-muted">{course.topic}</p>
+              <h3 class="mt-1 text-lg leading-snug font-semibold tracking-tight text-ink group-hover:text-accent">{course.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">{course.text}</p>
+              <p class="mt-auto flex flex-wrap gap-x-3 gap-y-1 pt-4 text-xs text-muted">
+                <span>{course.lessons.length} lessons</span>
+                <span aria-hidden="true">·</span>
+                <span>{totalTime(course.lessons)}</span>
+                <span aria-hidden="true">·</span>
+                <span>{course.lessons[0].data.level}</span>
+              </p>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="lesson-body max-w-3xl">
+      <h2>More recipes</h2>
+      <p>New lessons get added over time. Is there a topic you’d like to see? <a href="/#contact">Send me a message</a>.</p>
+    </div>
+  </section>
+</Base>

@@ -1,17 +1,15 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { paths } from './data/docs';
 
-const pathIds = paths.map((p) => p.id) as [string, ...string[]];
-
-// Every .md file in src/content/lessons is one lesson; its file name becomes its id (and URL).
+// Every .md file in a course folder is one lesson: src/content/lessons/web/first-website.md.
+// Its id is the folder plus the file name ("web/first-website"), which is also its URL:
+// /courses/web/first-website/. The folder name must be a course id from src/data/docs.ts.
 const lessons = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/lessons' }),
+  loader: glob({ pattern: '*/*.md', base: './src/content/lessons' }),
   schema: z.object({
     title: z.string(),
-    path: z.enum(pathIds), // must be one of the ids in src/data/docs.ts
-    order: z.number().int().positive(), // position inside its path: 1, 2, 3...
+    order: z.number().int().positive(), // position inside its course: 1, 2, 3...
     summary: z.string(),
     serves: z.string(),
     time: z.string(),
@@ -22,4 +20,10 @@ const lessons = defineCollection({
   }),
 });
 
-export const collections = { lessons };
+// A course's optional intro, shown on its overview page above the lessons.
+// The file name is the course id: src/content/courses/web.md belongs to the web course.
+const courses = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/courses' }),
+});
+
+export const collections = { lessons, courses };

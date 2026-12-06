@@ -1,0 +1,84 @@
+---
+// One overview page per course: /courses/<course>/
+// What the course is, how long it takes, its intro if it has one, and every lesson in order.
+import { getCollection, render } from 'astro:content';
+import Docs from '../../../layouts/Docs.astro';
+import CourseArt from '../../../components/CourseArt.astro';
+import { getPaths, lessonHref, totalTime, type Course } from '../../../lib/lessons';
+
+export async function getStaticPaths() {
+  const courses = await getPaths();
+  return courses.map((course) => ({ params: { course: course.id }, props: { course } }));
+}
+
+interface Props {
+  course: Course;
+}
+
+const { course } = Astro.props;
+const first = course.lessons[0];
+
+// The intro from src/content/courses/<course id>.md, if this course has one.
+const intro = (await getCollection('courses')).find((entry) => entry.id === course.id);
+const Intro = intro ? (await render(intro)).Content : null;
+---
+<Docs title={course.title} description={course.text} course={course} current="overview" currentLabel="Overview">
+  <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 pt-10 text-xs text-muted lg:pt-16">
+    <a href="/courses/" class="transition-colors hover:text-ink">Courses</a>
+    <span aria-hidden="true">›</span>
+    <span class="text-ink">{course.title}</span>
+  </nav>
+
+  <div class="mt-6 overflow-hidden rounded-3xl bg-surface ring-1 ring-border">
+    <CourseArt course={course} class="h-40 sm:h-48" iconClass="h-16 w-16 sm:h-20 sm:w-20" />
+    <div class="p-6 sm:p-8">
+      <p class="text-xs font-semibold tracking-wider text-accent uppercase">{course.topic}</p>
+      <h1 class="mt-3 text-4xl font-semibold tracking-tight text-balance text-ink sm:text-5xl">{course.title}</h1>
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{course.text}</p>
+      <dl class="mt-6 grid max-w-md grid-cols-3 gap-6">
+        {[['Lessons', course.lessons.length], ['Time', totalTime(course.lessons)], ['Level', first.data.level]].map(([label, value]) => (
+          <div>
+            <dt class="text-xs text-muted">{label}</dt>
+            <dd class="mt-1 text-[15px] font-semibold text-ink">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <a
+        href={lessonHref(first.id)}
+        class="mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-hover focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:outline-none"
+      >
+        Start course <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+
+  {Intro && (
+    <div class="lesson-body max-w-2xl">
+      <Intro />
+    </div>
+  )}
+
+  <h2 class="mt-14 text-2xl font-semibold tracking-tight text-ink">What’s inside</h2>
+  <p class="mt-2 text-[15px] leading-relaxed text-muted">Go in order: each lesson builds on the one before it.</p>
+  <ol class="mt-6 space-y-3">
+    {course.lessons.map((lesson) => (
+      <li>
+        <a
+          href={lessonHref(lesson.id)}
+          class="group flex items-center gap-4 rounded-2xl bg-surface p-5 ring-1 ring-border transition duration-300 hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+        >
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-semibold text-white">
+            {lesson.data.order}
+          </span>
+          <span class="min-w-0 flex-1">
+            <span class="block font-semibold text-ink group-hover:text-accent">{lesson.data.title}</span>
+            <span class="mt-0.5 block text-sm leading-relaxed text-muted">{lesson.data.summary}</span>
+          </span>
+          <span class="hidden shrink-0 rounded-full bg-white px-3 py-1 text-xs font-medium text-muted ring-1 ring-border sm:block dark:bg-white/5">
+            {lesson.data.time}
+          </span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</Docs>
