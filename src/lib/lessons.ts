@@ -18,3 +18,10 @@ export const lessonHref = (id: string) => `/courses/${id}/`;
 
 // 1 -> "01", for the numbers in the sidebar.
 export const pad = (n: number) => String(n).padStart(2, '0');
+
+// Adds up a course's lesson times ("25 minutes") into "2 hr 15 min".
+export function totalTime(lessons: Lesson[]) {
+  const minutes = lessons.reduce((sum, l) => sum + (parseInt(l.data.time) || 0), 0);
+  const h = Math.floor(minutes / 60), m = minutes % 60;
+  return [h && `${h} hr`, m && `${m} min`].filter(Boolean).join(' ');
+}
