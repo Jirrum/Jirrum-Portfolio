@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import TimelineItem from '../components/TimelineItem.astro';
+import { experience } from '../data/experience';
+---
+<Base title="Experience">
+  <div class="mx-auto max-w-3xl space-y-8 px-4 py-12">
+    {experience.map((e) => <TimelineItem entry={e} />)}
+  </div>
+</Base>
