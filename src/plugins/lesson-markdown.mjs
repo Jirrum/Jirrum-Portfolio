@@ -23,15 +23,15 @@ const inner =
 const boxes = {
   analogy: {
     label: 'In the kitchen',
-    box: 'bg-amber-50 ring-1 ring-amber-200/70 dark:bg-amber-400/10 dark:ring-amber-300/20',
+    box: 'ring-1 ring-amber-300/70 dark:ring-amber-300/25',
     text: 'text-amber-700 dark:text-amber-300',
   },
   taste: {
     label: 'Taste test',
-    box: 'bg-emerald-50 ring-1 ring-emerald-200/70 dark:bg-emerald-400/10 dark:ring-emerald-300/20',
+    box: 'ring-1 ring-emerald-300/70 dark:ring-emerald-300/25',
     text: 'text-emerald-700 dark:text-emerald-300',
   },
-  own: { label: 'Make it your own', box: 'bg-accent-soft', text: 'text-accent' },
+  own: { label: 'Make it your own', box: 'ring-1 ring-accent/30', text: 'text-accent' },
 };
 
 // An element: Sätteri renders a custom node with children as the tag in `data.hName`.
@@ -147,7 +147,7 @@ function box(node) {
   const [label, body] = takeLabel(node);
   if (node.name === 'note') {
     if (!label) throw new Error(':::note needs a title, like :::note[Using Linux?]');
-    return el('aside', `mt-12 rounded-2xl bg-accent-soft p-6 ${inner}`, [
+    return el('aside', `mt-12 rounded-2xl p-6 ring-1 ring-accent/30 ${inner}`, [
       el('p', 'mt-0! text-base! font-semibold text-ink!', label),
       ...body,
     ]);
