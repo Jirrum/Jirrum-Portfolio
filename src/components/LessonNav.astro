@@ -1,0 +1,43 @@
+---
+// The list of every lesson, grouped by path. Used twice by the Docs layout:
+// in the sidebar on large screens, and in the dropdown on phones and tablets.
+import { getPaths, lessonHref, pad } from '../lib/lessons';
+
+interface Props {
+  current: string; // 'home' or the open lesson's id
+}
+
+const { current } = Astro.props;
+const paths = await getPaths();
+
+const link = 'block rounded-lg px-3 py-1.5 text-sm transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none';
+const on = 'bg-accent-soft font-medium text-accent';
+const off = 'text-muted hover:text-ink';
+---
+<div>
+  <ul class="space-y-0.5">
+    <li>
+      <a href="/docs/" aria-current={current === 'home' ? 'page' : undefined} class:list={[link, current === 'home' ? on : off]}>
+        Docs home
+      </a>
+    </li>
+  </ul>
+</div>
+{paths.map((path) => (
+  <div>
+    <p class="px-3 pb-1.5 text-[11px] font-semibold tracking-wider text-ink uppercase">{path.title}</p>
+    <ul class="space-y-0.5">
+      {path.lessons.map((lesson) => (
+        <li>
+          <a
+            href={lessonHref(lesson.id)}
+            aria-current={current === lesson.id ? 'page' : undefined}
+            class:list={[link, current === lesson.id ? on : off]}
+          >
+            <span class="mr-2 font-mono text-xs opacity-60">{pad(lesson.data.order)}</span>{lesson.data.title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+))}
