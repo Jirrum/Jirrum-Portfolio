@@ -5,6 +5,8 @@ import pulseboard from '../assets/images/projects/pulseboard.jpg';
 import wanderlist from '../assets/images/projects/wanderlist.jpg';
 import atlasUi from '../assets/images/projects/atlas-ui.jpg';
 
+import { Icon } from 'astro-icon/components'
+
 const projects = [
   { name: 'Pulseboard', type: 'Web App', text: 'Real-time operations dashboard for logistics teams.', image: pulseboard },
   { name: 'Wanderlist', type: 'Mobile App', text: 'Collaborative trip planning with offline maps.', image: wanderlist },
@@ -45,13 +47,7 @@ const projects = [
         class="rounded-full p-1.5 transition-colors hover:bg-accent-soft hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
       >
         <!-- burger king menu -->
-        <svg class="h-4 w-4" viewBox="0 0 17 17" fill="none" aria-hidden="true">
-          <path
-            d="M12 12L16 16M13.5 7.5C13.5 10.8137 10.8137 13.5 7.5 13.5C4.18629 13.5 1.5 10.8137 1.5 7.5C1.5 4.18629 4.18629 1.5 7.5 1.5C10.8137 1.5 13.5 4.18629 13.5 7.5Z"
-            stroke="currentColor"
-            stroke-width="1.1"
-            stroke-linecap="round"></path>
-        </svg>
+        <Icon name="heroicons:magnifying-glass" class="h-4 w-4" aria-hidden="true" />
       </button>
 
       <a
@@ -69,12 +65,8 @@ const projects = [
         x-bind:aria-expanded="open.toString()"
         class="focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none md:hidden"
       >
-        <svg x-show="!open" class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path>
-        </svg>
-        <svg x-show="open" x-cloak class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path>
-        </svg>
+        <Icon name="heroicons:bars-3" x-show="!open" class="h-4 w-4" aria-hidden="true" />
+        <Icon name="heroicons:x-mark" x-show="open" x-cloak class="h-4 w-4" aria-hidden="true" />
       </button>
     </div>
   </nav>
