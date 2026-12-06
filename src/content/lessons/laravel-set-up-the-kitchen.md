@@ -3,7 +3,7 @@ title: Set up the kitchen
 path: laravel
 order: 1
 summary: Set up Laravel with Herd and serve your first pages. This is the kitchen that cooks each order when it arrives.
-serves: Anyone who has seen a web page built in the first path
+serves: Anyone who has seen a web page built in the first course
 time: 25 minutes
 level: Beginner
 ingredients:
@@ -16,7 +16,7 @@ keywords: laravel herd php install route backend beginner setup composer laravel
 ---
 
 :::analogy
-The pages you made in the first path are like dishes cooked in advance and left on the counter. Everyone who visits gets the same plate.
+The pages you made in the first course are like dishes cooked in advance and left on the counter. Everyone who visits gets the same plate.
 
 A backend is a kitchen that cooks each order when it arrives. The visitor’s browser sends an order slip (the address it asked for), the kitchen decides what to make, and the finished page goes out. Laravel is a fully equipped kitchen: stove, fridge, knives and a recipe book already set up, so you can start cooking on day one.
 

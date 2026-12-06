@@ -5,19 +5,19 @@ import { getPaths, lessonHref } from '../../lib/lessons';
 
 const paths = await getPaths();
 ---
-<Docs title="Docs" description={frontmatter.description} current="home" currentLabel="Docs home">
+<Docs title="Courses" description={frontmatter.description} current="home" currentLabel="All courses">
   <section class="pt-10 lg:pt-16">
-    <p class="text-xs font-semibold tracking-wider text-accent uppercase">Docs</p>
+    <p class="text-xs font-semibold tracking-wider text-accent uppercase">Courses</p>
     <h1 class="mt-3 text-4xl font-semibold tracking-tight text-balance text-ink sm:text-5xl">{frontmatter.title}</h1>
     <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{frontmatter.lead}</p>
   </section>
 
   <div class="lesson-body">
-    <!-- Intro, "Why adobo?", the kitchen map and "Pick a path", from src/content/docs-home.md -->
+    <!-- Intro, "Why adobo?", the kitchen map and "Pick a course", from src/content/docs-home.md -->
     <Intro />
   </div>
 
-  <!-- One block per path, each lesson a numbered card. Outside .lesson-body, so the
+  <!-- One block per course, each lesson a numbered card. Outside .lesson-body, so the
        lesson link style (underline on hover) doesn't reach the cards. -->
   <div>
     {paths.map((path) => (

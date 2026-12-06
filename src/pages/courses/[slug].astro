@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import Docs from '../../layouts/Docs.astro';
 import { getPaths, lessonHref, type Lesson } from '../../lib/lessons';
 
-// One page per lesson: /docs/<file name>/
+// One page per lesson: /courses/<file name>/
 export async function getStaticPaths() {
   const paths = await getPaths();
   return paths.flatMap((path, p) =>
@@ -29,22 +29,22 @@ const { lesson, path, number, total, previous, next, nextPath } = Astro.props;
 const { title, summary, serves, time, level, ingredients } = lesson.data;
 const { Content } = await render(lesson);
 
-// The previous and next cards. The first lesson of a path goes back to the Docs home; the last one
-// goes on to the next path, and the very last lesson of all goes back to the Docs home.
+// The previous and next cards. The first lesson of a course goes back to the courses home; the last one
+// goes on to the next course, and the very last lesson of all goes back to the courses home.
 const back = previous
   ? { href: lessonHref(previous.id), label: '← Previous lesson', title: previous.data.title }
-  : { href: '/docs/', label: '← Docs home', title: 'All the lessons' };
+  : { href: '/courses/', label: '← All courses', title: 'Back to the course list' };
 const forward = next
   ? { href: lessonHref(next.id), label: 'Next lesson →', title: next.data.title }
   : nextPath
-    ? { href: lessonHref(nextPath.lessons[0].id), label: 'You finished this path. Next path →', title: `${nextPath.title}: ${nextPath.lessons[0].data.title}` }
-    : { href: '/docs/', label: 'You finished the last path →', title: 'Back to all lessons' };
+    ? { href: lessonHref(nextPath.lessons[0].id), label: 'You finished this course. Next course →', title: `${nextPath.title}: ${nextPath.lessons[0].data.title}` }
+    : { href: '/courses/', label: 'You finished the last course →', title: 'Back to all courses' };
 
 const card = 'group block rounded-2xl bg-surface p-5 ring-1 ring-border transition duration-300 hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none';
 ---
 <Docs title={title} description={summary} current={lesson.id} currentLabel={title}>
   <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 pt-10 text-xs text-muted lg:pt-16">
-    <a href="/docs/" class="transition-colors hover:text-ink">Docs</a>
+    <a href="/courses/" class="transition-colors hover:text-ink">Courses</a>
     <span aria-hidden="true">›</span>
     <span>{path.title}</span>
     <span aria-hidden="true">›</span>

@@ -1,5 +1,5 @@
 ---
-// Shared by the Docs home and every lesson: the lesson list on the left
+// Shared by the courses home and every lesson: the lesson list on the left
 // (a dropdown on phones and tablets) and the page itself on the right.
 import { Icon } from 'astro-icon/components';
 import Base from './Base.astro';
@@ -9,7 +9,7 @@ interface Props {
   title: string;
   description?: string;
   current: string; // 'home' or the open lesson's id, to highlight it in the list
-  currentLabel: string; // shown on the phone dropdown, e.g. "Docs home" or the lesson title
+  currentLabel: string; // shown on the phone dropdown, e.g. "All courses" or the lesson title
 }
 
 const { title, description, current, currentLabel } = Astro.props;

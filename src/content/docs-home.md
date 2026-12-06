@@ -1,6 +1,6 @@
 ---
-# The Docs home page text. The path cards are added by src/pages/docs/index.astro,
-# and the paths themselves live in src/data/docs.ts.
+# The courses home page text. The course cards are added by src/pages/courses/index.astro,
+# and the courses themselves (called paths in the code) live in src/data/docs.ts.
 title: Learn to build, one recipe at a time
 lead: "Friendly, step-by-step lessons for anyone starting out. Each one is a recipe: what you need, the steps in order, and a way to taste-test your result."
 description: Beginner-friendly lessons on websites, Laravel, chatbots, electronics and data, explained with cooking comparisons.
@@ -23,6 +23,6 @@ Adobo is one of the most loved Filipino dishes, and every family makes it a litt
 - The kitchen behind the scenes | **A backend like Laravel**: the part visitors never see
 :::
 
-## Pick a path
+## Pick a course
 
-Start with the first path if you’re brand new. Inside a path, go in order: each lesson builds on the one before it, and you’ll end up with something real that you made yourself.
+Start with the first course if you’re brand new. Inside a course, go in order: each lesson builds on the one before it, and you’ll end up with something real that you made yourself.

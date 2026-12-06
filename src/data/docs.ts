@@ -1,4 +1,4 @@
-// The learning paths, in the order they appear on the site.
+// The courses (called paths in the code), in the order they appear on the site.
 // A lesson joins a path through the `path` field in its front matter.
 export const paths = [
   { id: 'web', title: 'Start cooking', text: 'Build your first web page, from a blank file to something that reacts.' },

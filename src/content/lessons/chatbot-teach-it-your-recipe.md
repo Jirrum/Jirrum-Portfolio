@@ -164,4 +164,4 @@ If the bot invents details that aren’t on the card, taste and adjust: make the
 
 ## Where to go next
 
-You now have a real chatbot: it has a personality, a memory and knowledge of your own recipe, and it stays calm under pressure. The natural next steps are showing it on a web page, which needs a small backend to keep your key safe, and letting it look at pictures. The Laravel path is a good place to learn that backend. And the more of your own notes you give it, the more useful it becomes.
+You now have a real chatbot: it has a personality, a memory and knowledge of your own recipe, and it stays calm under pressure. The natural next steps are showing it on a web page, which needs a small backend to keep your key safe, and letting it look at pictures. The Laravel course is a good place to learn that backend. And the more of your own notes you give it, the more useful it becomes.

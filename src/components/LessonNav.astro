@@ -1,5 +1,5 @@
 ---
-// The list of every lesson, grouped by path. Used twice by the Docs layout:
+// The list of every lesson, grouped by course. Used twice by the Docs layout:
 // in the sidebar on large screens, and in the dropdown on phones and tablets.
 import { getPaths, lessonHref, pad } from '../lib/lessons';
 
@@ -17,8 +17,8 @@ const off = 'text-muted hover:text-ink';
 <div>
   <ul class="space-y-0.5">
     <li>
-      <a href="/docs/" aria-current={current === 'home' ? 'page' : undefined} class:list={[link, current === 'home' ? on : off]}>
-        Docs home
+      <a href="/courses/" aria-current={current === 'home' ? 'page' : undefined} class:list={[link, current === 'home' ? on : off]}>
+        All courses
       </a>
     </li>
   </ul>

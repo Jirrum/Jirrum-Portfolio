@@ -14,7 +14,7 @@ export async function getPaths() {
     .filter((path) => path.lessons.length > 0);
 }
 
-export const lessonHref = (id: string) => `/docs/${id}/`;
+export const lessonHref = (id: string) => `/courses/${id}/`;
 
 // 1 -> "01", for the numbers in the sidebar.
 export const pad = (n: number) => String(n).padStart(2, '0');
