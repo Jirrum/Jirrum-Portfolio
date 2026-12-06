@@ -13,6 +13,10 @@ const ageText =
 ---
 
 <section id={entry.id} class="relative scroll-mt-28 lg:scroll-mt-20">
+  <span
+    class="absolute top-8 -left-[calc(1.5rem+6.5px)] h-3 w-3 rounded-full bg-accent ring-4 ring-bg sm:-left-[calc(2rem+6.5px)]"
+    aria-hidden="true"
+  ></span>
   <div class="rounded-2xl bg-surface p-6 ring-1 ring-border sm:p-8">
     <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
       <h2 class="text-2xl font-semibold tracking-tight text-ink">
@@ -21,6 +25,7 @@ const ageText =
       <span class="rounded-full bg-accent px-3 py-1 text-xs font-semibold text-white">
         {ageText}
       </span>
+      {entry.part && <span class="text-sm font-medium text-muted">{entry.part}</span>}
     </div>
     <ul class="mt-5 space-y-3">
       {entry.items.map((item) => (
